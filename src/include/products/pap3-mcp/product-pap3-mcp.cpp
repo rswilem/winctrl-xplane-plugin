@@ -5,6 +5,7 @@
 #include "dataref.h"
 #include "pap3-mcp-lcd-segments.h"
 #include "plugins-menu.h"
+#include "profiles/aerobask-falcon8x-pap3-mcp-profile.h"
 #include "profiles/aerobask-phenom-pap3-mcp-profile.h"
 #include "profiles/b58-pap3-mcp-profile.h"
 #include "profiles/cl650-pap3-mcp-profile.h"
@@ -97,6 +98,9 @@ void ProductPAP3MCP::setProfileForCurrentAircraft() {
         profileReady = true;
     } else if (Laminar737PAP3MCPProfile::IsEligible()) {
         profile = new Laminar737PAP3MCPProfile(this);
+        profileReady = true;
+    } else if (AerobaskFalcon8XPAP3MCPProfile::IsEligible()) {
+        profile = new AerobaskFalcon8XPAP3MCPProfile(this);
         profileReady = true;
     } else if (B58PAP3MCPProfile::IsEligible()) {
         profile = new B58PAP3MCPProfile(this);

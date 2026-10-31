@@ -538,6 +538,9 @@ void ProductPAP3MCP::sendLCDDisplay(const std::string &speed, int heading, int a
                     setFlag(payload, OFF_2A, LBL_TRK_R, displayData.headingTrk);
                 }
             }
+            if (!displayData.altitudeVisible) {
+                drawAltDashes(payload);
+            }
             // Note: V/S dashes are now handled in the main VVI section above
         }
     }

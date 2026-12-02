@@ -50,7 +50,7 @@ The matrix below shows device and aircraft compatibility. Aircraft are listed ve
 | **JustFlight 146** | &check; | &nbsp; | &nbsp; | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; |
 | **CIS Seneca II** | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; |
 | **Laminar 737** | &nbsp; | &check; | &nbsp; | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; |
-| **Laminar A330 (+ Aerogenesis)** | &check; | &nbsp; | &nbsp; | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &check; | &check; |
+| **Laminar A330 (+ Aerogenesis)** | &check; | &nbsp; | &nbsp; | &check; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; | &check; | &check; |
 | **Laminar Citation X** | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; |
 | **Laminar C172** | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; |
 | **Laminar Baron B58** | &nbsp; | &check; | &nbsp; | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; |
@@ -61,8 +61,8 @@ The matrix below shows device and aircraft compatibility. Aircraft are listed ve
 | **Airfoillabs King Air 350** | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; |
 | **Deanarica A220-300** | &check; | &nbsp; | &nbsp; | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; |
 | **JustFlight PA-28** | &check; | &nbsp; | &nbsp; | &check; | &check; | &check; | &check; | &check; | &nbsp; | &check; | &check; | &check; |
-| **FlyJSim Q4XP** | &check; | &check; | &nbsp; | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; |
-| **DeltaWing ATR 72-600** | &check; | &nbsp; | &nbsp; | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; |
+| **FlyJSim Q4XP** | &check; | &check; | &check; | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; |
+| **DeltaWing ATR 72-600** | &check; | &check; | &check; | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; |
 | **FlyJSim 732 TwinJet** | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; |
 | **TorqueSim Citation CJ525** | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; |
 | **Hot Start CL650** | &check; | &check; | &check; | &check; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; | &nbsp; | &check; |
@@ -71,6 +71,7 @@ The matrix below shows device and aircraft compatibility. Aircraft are listed ve
 | **Aerobask Phenom 300** | &check; | &check; | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; | &nbsp; | &check; |
 | **Tu-154B2 CE** | &check; | &check; | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; | &nbsp; | &check; |
 | **felis742-ltn** | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; |
+| **rotatemd80** | &nbsp; | &check; | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; |
 
 ### Known Issues
 

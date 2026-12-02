@@ -14,26 +14,11 @@
 // ---------------------------------------------------------------------------
 static const std::string ATR_ALT_SEL = "DWSim/ATR_Series/afcs/alt_sel_ft";
 static const std::string ATR_HDG_SEL = "DWSim/ATR_Series/afcs/hdg_sel_deg";
-static const std::string ATR_CRS_CAPT_SEL = "DWSim/ATR_Series/afcs/crs_capt_deg";
 static const std::string ATR_SPD_MODE = "DWSim/ATR_Series/afcs/spd_mode_auto";
-
-//static const std::string ATR_CRS_FO_SEL = "DWSim/ATR_Series/afcs/crs_fo_deg";
-
 static const std::string ATR_SPD_SEL = "DWSim/ATR_Series/afcs/spd_target_kt";
 static const std::string ATR_VS_SEL = "DWSim/ATR_Series/afcs/vs_target_fpm";
 static const std::string ATR_BARO_LEFT = "sim/cockpit/misc/barometer_setting";
 static const std::string ATR_BARO_RIGHT = "sim/cockpit/misc/barometer_setting2";
-
-//DWSim/ATR_Series/datarefs/front/afcs/vilsKnobLeft/rotation (0=FMC1,1=ILS1,2=ILS2, 3=FMC2)
-//DWSim/ATR_Series/afcs/crs_capt_deg
-
-// Tipo di ciascun dataref (float o int, lo mostra DataRefTool).
-// Se un dataref e' int, cambiare qui il tipo corrispondente in int.
-// using AltSelType = float;
-// using HdgSelType = float;
-// using SpdSelType = float;
-// using VsSelType = float;
-// using BaroType = float;
 
 // Legge un dataref opzionale: fallback se il nome e' vuoto o il dataref non esiste.
 template <typename T>
@@ -88,14 +73,15 @@ DWSimATR72FCUEfisProfile::DWSimATR72FCUEfisProfile(ProductFCUEfis *product) : FC
     },
         this);
     
-    Dataref::getInstance()->monitorExistingDataref<std::string>("DWSim/ATR_Series/afcs/fma_lat_active", [product](std::string engaged) {
-        product->setLedBrightness(FCUEfisLed::LOC_GREEN, engaged == "LNAV" ? 255 : 0
-        );
+    Dataref::getInstance()->monitorExistingDataref<std::string>("DWSim/ATR_Series/afcs/fma_lat_active", [product](std::string mode) {
+        bool navMode = false;
+        for (const char *prefix : {"LNAV", "VOR", "LOC", "BC", "L-LOC"}) {
+            navMode = navMode || mode.starts_with(prefix);
+        }
+        product->setLedBrightness(FCUEfisLed::LOC_GREEN, navMode ? 255 : 0);
     },
         this);
 
-    //
-        
     product->setLedBrightness(FCUEfisLed::SCREEN_BACKLIGHT, 255);
     product->setLedBrightness(FCUEfisLed::EFISL_SCREEN_BACKLIGHT, 255);
     product->setLedBrightness(FCUEfisLed::EFISR_SCREEN_BACKLIGHT, 255);
@@ -120,6 +106,7 @@ const std::vector<std::string> &DWSimATR72FCUEfisProfile::displayDatarefs() cons
             ATR_HDG_SEL,
             ATR_BARO_LEFT,
             ATR_BARO_RIGHT,
+            ATR_SPD_MODE,
         };
         if (!ATR_SPD_SEL.empty()) {
             list.push_back(ATR_SPD_SEL);
@@ -189,7 +176,6 @@ const std::unordered_map<uint16_t, FCUEfisButtonDef> &DWSimATR72FCUEfisProfile::
 void DWSimATR72FCUEfisProfile::updateDisplayData(FCUDisplayData &data) {
     data.displayEnabled = true;
 
-    //DWSim/ATR_Series/afcs/spd_target_kt
     // Speed
     float spd = readOptional<float>(ATR_SPD_SEL);
     {
@@ -198,11 +184,7 @@ void DWSimATR72FCUEfisProfile::updateDisplayData(FCUDisplayData &data) {
         oss << std::setw(3) << std::setfill('0') << spdInt;
         data.speed = oss.str();
     }
-
-    //int spdMng = readOptional<int>(ATR_SPD_MODE);
-    //DWSim/ATR_Series/afcs/spd_mode_auto 1=managed, 0=unmanaged
-    
-    data.spdManaged = readOptional<int>(ATR_SPD_MODE) == 1 ? true : false;
+    data.spdManaged = readOptional<bool>(ATR_SPD_MODE) != 0.0f;
     data.spdMach = false;
 
     // Heading
@@ -236,27 +218,20 @@ void DWSimATR72FCUEfisProfile::updateDisplayData(FCUDisplayData &data) {
     // Vertical Speed
     float vs = readOptional<float>(ATR_VS_SEL);
     {
-        bool negative = vs <= 0;
         int vsAbs = std::min(9999, static_cast<int>(std::round(std::abs(vs))));
         std::ostringstream oss;
-        
-        // oss << std::setw(4) << std::setfill('0') << vsAbs;
-        // If VS is a multiple of 100, show last two digits as "##"
-        
         if (vsAbs % 100 == 0) {
             oss << std::setfill('0') << std::setw(2) << (vsAbs / 100) << "##";
         } else {
-            // Show full value for non-multiples of 100
             oss << std::setfill('0') << std::setw(4) << vsAbs;
         }
         data.verticalSpeed = oss.str();
-        data.vsSign = !negative;
-        data.vsHorizontalLine = vs == 0 ? false : true; // Show horizontal line for negative VS, hide when zero
+        data.vsSign = vsAbs > 0 && vs > 0;
+        data.vsHorizontalLine = vsAbs > 0;
     }
     data.vsMode = true;
     data.fpaMode = false;
     data.vsIndication = true;
-    // data.vsHorizontalLine = true;
     data.vsVerticalLine = false;
 
     // EFIS Baro

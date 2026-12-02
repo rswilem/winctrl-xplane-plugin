@@ -339,6 +339,8 @@
 		AEB000000000000000000032 /* aerobask-phenom-pdc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AEB00000000000000000003C /* aerobask-phenom-pdc-profile.cpp */; };
 		7154CE00000000000000000B /* tu-154-ce-pdc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7154CE00000000000000000A /* tu-154-ce-pdc-profile.cpp */; };
 		AEB000000000000000000041 /* aerobask-phenom-rmp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AEB00000000000000000004C /* aerobask-phenom-rmp-profile.cpp */; };
+		A333A0000000000000000003 /* laminar-a333-rmp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A333A0000000000000000002 /* laminar-a333-rmp-profile.cpp */; };
+		A333A0000000000000000004 /* laminar-a333-rmp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A333A0000000000000000002 /* laminar-a333-rmp-profile.cpp */; };
 		7154CE000000000000000010 /* tu-154-ce-rmp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7154CE00000000000000000E /* tu-154-ce-rmp-profile.cpp */; };
 		AEB000000000000000000042 /* aerobask-phenom-rmp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AEB00000000000000000004C /* aerobask-phenom-rmp-profile.cpp */; };
 		7154CE00000000000000000F /* tu-154-ce-rmp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7154CE00000000000000000E /* tu-154-ce-rmp-profile.cpp */; };
@@ -697,6 +699,8 @@
 		AEB00000000000000000004A /* aerobask-phenom-rmp-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "aerobask-phenom-rmp-profile.h"; sourceTree = "<group>"; };
 		7154CE00000000000000000D /* tu-154-ce-rmp-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "tu-154-ce-rmp-profile.h"; sourceTree = "<group>"; };
 		AEB00000000000000000004C /* aerobask-phenom-rmp-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "aerobask-phenom-rmp-profile.cpp"; sourceTree = "<group>"; };
+		A333A0000000000000000001 /* laminar-a333-rmp-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "laminar-a333-rmp-profile.h"; sourceTree = "<group>"; };
+		A333A0000000000000000002 /* laminar-a333-rmp-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "laminar-a333-rmp-profile.cpp"; sourceTree = "<group>"; };
 		7154CE00000000000000000E /* tu-154-ce-rmp-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "tu-154-ce-rmp-profile.cpp"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -759,6 +763,8 @@
 				AEB00000000000000000004A /* aerobask-phenom-rmp-profile.h */,
 				7154CE00000000000000000D /* tu-154-ce-rmp-profile.h */,
 				AEB00000000000000000004C /* aerobask-phenom-rmp-profile.cpp */,
+				A333A0000000000000000001 /* laminar-a333-rmp-profile.h */,
+				A333A0000000000000000002 /* laminar-a333-rmp-profile.cpp */,
 				7154CE00000000000000000E /* tu-154-ce-rmp-profile.cpp */,
 			);
 			path = profiles;
@@ -1438,6 +1444,7 @@
 				9C28A0033010000000AA0001 /* pa28-rmp-profile.cpp in Sources */,
 				D91A475F593C3053EA90F2D8 /* cl650-rmp-profile.cpp in Sources */,
 				AEB000000000000000000041 /* aerobask-phenom-rmp-profile.cpp in Sources */,
+				A333A0000000000000000003 /* laminar-a333-rmp-profile.cpp in Sources */,
 				7154CE000000000000000010 /* tu-154-ce-rmp-profile.cpp in Sources */,
 				E4DCF2C8EA1EAB8A4BBD9F84 /* felis-742-pdc-profile.cpp in Sources */,
 				F52BEC894112874685541B32 /* cl650-pdc-profile.cpp in Sources */,
@@ -1605,6 +1612,7 @@
 				9C28A0043010000000AA0001 /* pa28-rmp-profile.cpp in Sources */,
 				5244FC1C27BBA0427A10B451 /* cl650-rmp-profile.cpp in Sources */,
 				AEB000000000000000000042 /* aerobask-phenom-rmp-profile.cpp in Sources */,
+				A333A0000000000000000004 /* laminar-a333-rmp-profile.cpp in Sources */,
 				7154CE00000000000000000F /* tu-154-ce-rmp-profile.cpp in Sources */,
 				E6959BB6F4822CD99A339DFB /* felis-742-pdc-profile.cpp in Sources */,
 				50CDF2EE08DE1FF62D96CA3F /* cl650-pdc-profile.cpp in Sources */,

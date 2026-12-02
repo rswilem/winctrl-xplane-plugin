@@ -7,6 +7,7 @@
 #include "profiles/cl650-rmp-profile.h"
 #include "profiles/felis-742-rmp-profile.h"
 #include "profiles/ff777-rmp-profile.h"
+#include "profiles/laminar-a333-rmp-profile.h"
 #include "profiles/pa28-rmp-profile.h"
 #include "profiles/toliss-rmp-profile.h"
 #include "profiles/tu-154-ce-rmp-profile.h"
@@ -92,6 +93,9 @@ void ProductRMP::setProfileForCurrentAircraft() {
         profileReady = true;
     } else if (Felis742RMPProfile::IsEligible()) {
         profile = new Felis742RMPProfile(this);
+        profileReady = true;
+    } else if (LaminarA333RMPProfile::IsEligible()) {
+        profile = new LaminarA333RMPProfile(this);
         profileReady = true;
     } else if (PA28RMPProfile::IsEligible()) {
         profile = new PA28RMPProfile(this);

@@ -305,7 +305,13 @@
 		E7184EB78A4EA145D27D068B /* felis-742-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7605D03085ABE06F3428CEDF /* felis-742-pap3-mcp-profile.cpp */; };
 		49FAA1E3ABCDC6A1E2718082 /* felis-742-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7605D03085ABE06F3428CEDF /* felis-742-pap3-mcp-profile.cpp */; };
 		F52BEC894112874685541B32 /* cl650-pdc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 02296FAF895080E97CD49310 /* cl650-pdc-profile.cpp */; };
+		A4C4A9300000000000000013 /* q4xp-pdc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A4C4A9300000000000000012 /* q4xp-pdc-profile.cpp */; };
+		A4C4A9300000000000000053 /* rotatemd80-pdc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A4C4A9300000000000000052 /* rotatemd80-pdc-profile.cpp */; };
+		A4C4A9300000000000000043 /* dwsim-atr72-pdc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A4C4A9300000000000000042 /* dwsim-atr72-pdc-profile.cpp */; };
 		50CDF2EE08DE1FF62D96CA3F /* cl650-pdc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 02296FAF895080E97CD49310 /* cl650-pdc-profile.cpp */; };
+		A4C4A9300000000000000014 /* q4xp-pdc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A4C4A9300000000000000012 /* q4xp-pdc-profile.cpp */; };
+		A4C4A9300000000000000054 /* rotatemd80-pdc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A4C4A9300000000000000052 /* rotatemd80-pdc-profile.cpp */; };
+		A4C4A9300000000000000044 /* dwsim-atr72-pdc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A4C4A9300000000000000042 /* dwsim-atr72-pdc-profile.cpp */; };
 		E4DCF2C8EA1EAB8A4BBD9F84 /* felis-742-pdc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5C1803C839C33523CD0DF01D /* felis-742-pdc-profile.cpp */; };
 		E6959BB6F4822CD99A339DFB /* felis-742-pdc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5C1803C839C33523CD0DF01D /* felis-742-pdc-profile.cpp */; };
 		D91A475F593C3053EA90F2D8 /* cl650-rmp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = E858DBBD741036E1627B4157 /* cl650-rmp-profile.cpp */; };
@@ -321,7 +327,11 @@
 		AEB000000000000000000021 /* aerobask-phenom-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AEB00000000000000000002C /* aerobask-phenom-pap3-mcp-profile.cpp */; };
 		7154CE000000000000000008 /* tu-154-ce-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7154CE000000000000000006 /* tu-154-ce-pap3-mcp-profile.cpp */; };
 		A4C4A9300000000000000003 /* q4xp-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A4C4A9300000000000000002 /* q4xp-pap3-mcp-profile.cpp */; };
+		A4C4A9300000000000000033 /* rotatemd80-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A4C4A9300000000000000032 /* rotatemd80-pap3-mcp-profile.cpp */; };
+		A4C4A9300000000000000023 /* dwsim-atr72-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A4C4A9300000000000000022 /* dwsim-atr72-pap3-mcp-profile.cpp */; };
 		A4C4A9300000000000000004 /* q4xp-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A4C4A9300000000000000002 /* q4xp-pap3-mcp-profile.cpp */; };
+		A4C4A9300000000000000034 /* rotatemd80-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A4C4A9300000000000000032 /* rotatemd80-pap3-mcp-profile.cpp */; };
+		A4C4A9300000000000000024 /* dwsim-atr72-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A4C4A9300000000000000022 /* dwsim-atr72-pap3-mcp-profile.cpp */; };
 		AEB000000000000000000022 /* aerobask-phenom-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AEB00000000000000000002C /* aerobask-phenom-pap3-mcp-profile.cpp */; };
 		7154CE000000000000000007 /* tu-154-ce-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7154CE000000000000000006 /* tu-154-ce-pap3-mcp-profile.cpp */; };
 		AEB000000000000000000031 /* aerobask-phenom-pdc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AEB00000000000000000003C /* aerobask-phenom-pdc-profile.cpp */; };
@@ -652,6 +662,12 @@
 		7605D03085ABE06F3428CEDF /* felis-742-pap3-mcp-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "felis-742-pap3-mcp-profile.cpp"; sourceTree = "<group>"; };
 		D69958F2937C18C55C3E2214 /* cl650-pdc-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "cl650-pdc-profile.h"; sourceTree = "<group>"; };
 		02296FAF895080E97CD49310 /* cl650-pdc-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "cl650-pdc-profile.cpp"; sourceTree = "<group>"; };
+		A4C4A9300000000000000011 /* q4xp-pdc-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "q4xp-pdc-profile.h"; sourceTree = "<group>"; };
+		A4C4A9300000000000000012 /* q4xp-pdc-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "q4xp-pdc-profile.cpp"; sourceTree = "<group>"; };
+		A4C4A9300000000000000051 /* rotatemd80-pdc-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "rotatemd80-pdc-profile.h"; sourceTree = "<group>"; };
+		A4C4A9300000000000000052 /* rotatemd80-pdc-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "rotatemd80-pdc-profile.cpp"; sourceTree = "<group>"; };
+		A4C4A9300000000000000041 /* dwsim-atr72-pdc-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "dwsim-atr72-pdc-profile.h"; sourceTree = "<group>"; };
+		A4C4A9300000000000000042 /* dwsim-atr72-pdc-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "dwsim-atr72-pdc-profile.cpp"; sourceTree = "<group>"; };
 		4B64E2D0096EC419AD85A9DB /* felis-742-pdc-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "felis-742-pdc-profile.h"; sourceTree = "<group>"; };
 		5C1803C839C33523CD0DF01D /* felis-742-pdc-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "felis-742-pdc-profile.cpp"; sourceTree = "<group>"; };
 		63B6E5A60A7DB918D895DC89 /* cl650-rmp-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "cl650-rmp-profile.h"; sourceTree = "<group>"; };
@@ -670,6 +686,10 @@
 		7154CE000000000000000006 /* tu-154-ce-pap3-mcp-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "tu-154-ce-pap3-mcp-profile.cpp"; sourceTree = "<group>"; };
 		A4C4A9300000000000000001 /* q4xp-pap3-mcp-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "q4xp-pap3-mcp-profile.h"; sourceTree = "<group>"; };
 		A4C4A9300000000000000002 /* q4xp-pap3-mcp-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "q4xp-pap3-mcp-profile.cpp"; sourceTree = "<group>"; };
+		A4C4A9300000000000000031 /* rotatemd80-pap3-mcp-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "rotatemd80-pap3-mcp-profile.h"; sourceTree = "<group>"; };
+		A4C4A9300000000000000032 /* rotatemd80-pap3-mcp-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "rotatemd80-pap3-mcp-profile.cpp"; sourceTree = "<group>"; };
+		A4C4A9300000000000000021 /* dwsim-atr72-pap3-mcp-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "dwsim-atr72-pap3-mcp-profile.h"; sourceTree = "<group>"; };
+		A4C4A9300000000000000022 /* dwsim-atr72-pap3-mcp-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "dwsim-atr72-pap3-mcp-profile.cpp"; sourceTree = "<group>"; };
 		AEB00000000000000000003A /* aerobask-phenom-pdc-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "aerobask-phenom-pdc-profile.h"; sourceTree = "<group>"; };
 		7154CE000000000000000009 /* tu-154-ce-pdc-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "tu-154-ce-pdc-profile.h"; sourceTree = "<group>"; };
 		AEB00000000000000000003C /* aerobask-phenom-pdc-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "aerobask-phenom-pdc-profile.cpp"; sourceTree = "<group>"; };
@@ -1163,6 +1183,10 @@
 				7154CE000000000000000006 /* tu-154-ce-pap3-mcp-profile.cpp */,
 				A4C4A9300000000000000001 /* q4xp-pap3-mcp-profile.h */,
 				A4C4A9300000000000000002 /* q4xp-pap3-mcp-profile.cpp */,
+				A4C4A9300000000000000031 /* rotatemd80-pap3-mcp-profile.h */,
+				A4C4A9300000000000000032 /* rotatemd80-pap3-mcp-profile.cpp */,
+				A4C4A9300000000000000021 /* dwsim-atr72-pap3-mcp-profile.h */,
+				A4C4A9300000000000000022 /* dwsim-atr72-pap3-mcp-profile.cpp */,
 				F6BBFF042ED741B900FE9D7F /* ff777-pap3-mcp-profile.h */,
 				F6BBFF052ED741B900FE9D7F /* ff777-pap3-mcp-profile.cpp */,
 				F6496CD2C93EDBD2EE84B695 /* ff767-pap3-mcp-profile.h */,
@@ -1254,6 +1278,12 @@
 				5C1803C839C33523CD0DF01D /* felis-742-pdc-profile.cpp */,
 				D69958F2937C18C55C3E2214 /* cl650-pdc-profile.h */,
 				02296FAF895080E97CD49310 /* cl650-pdc-profile.cpp */,
+				A4C4A9300000000000000011 /* q4xp-pdc-profile.h */,
+				A4C4A9300000000000000012 /* q4xp-pdc-profile.cpp */,
+				A4C4A9300000000000000051 /* rotatemd80-pdc-profile.h */,
+				A4C4A9300000000000000052 /* rotatemd80-pdc-profile.cpp */,
+				A4C4A9300000000000000041 /* dwsim-atr72-pdc-profile.h */,
+				A4C4A9300000000000000042 /* dwsim-atr72-pdc-profile.cpp */,
 				AEB00000000000000000003A /* aerobask-phenom-pdc-profile.h */,
 				7154CE000000000000000009 /* tu-154-ce-pdc-profile.h */,
 				AEB00000000000000000003C /* aerobask-phenom-pdc-profile.cpp */,
@@ -1411,6 +1441,9 @@
 				7154CE000000000000000010 /* tu-154-ce-rmp-profile.cpp in Sources */,
 				E4DCF2C8EA1EAB8A4BBD9F84 /* felis-742-pdc-profile.cpp in Sources */,
 				F52BEC894112874685541B32 /* cl650-pdc-profile.cpp in Sources */,
+				A4C4A9300000000000000013 /* q4xp-pdc-profile.cpp in Sources */,
+				A4C4A9300000000000000053 /* rotatemd80-pdc-profile.cpp in Sources */,
+				A4C4A9300000000000000043 /* dwsim-atr72-pdc-profile.cpp in Sources */,
 				AEB000000000000000000031 /* aerobask-phenom-pdc-profile.cpp in Sources */,
 				7154CE00000000000000000C /* tu-154-ce-pdc-profile.cpp in Sources */,
 				E7184EB78A4EA145D27D068B /* felis-742-pap3-mcp-profile.cpp in Sources */,
@@ -1428,6 +1461,8 @@
 				AEB000000000000000000021 /* aerobask-phenom-pap3-mcp-profile.cpp in Sources */,
 				7154CE000000000000000008 /* tu-154-ce-pap3-mcp-profile.cpp in Sources */,
 				A4C4A9300000000000000003 /* q4xp-pap3-mcp-profile.cpp in Sources */,
+				A4C4A9300000000000000033 /* rotatemd80-pap3-mcp-profile.cpp in Sources */,
+				A4C4A9300000000000000023 /* dwsim-atr72-pap3-mcp-profile.cpp in Sources */,
 				F6C6E0352E8D5DAA00558F46 /* zibo-pap3-mcp-profile.cpp in Sources */,
 				E3A625EEF44C777DFD93443F /* toliss-pap3-mcp-profile.cpp in Sources */,
 				F60ABAEA2FBE134D001C91EF /* jar330-fmc-profile.cpp in Sources */,
@@ -1573,6 +1608,9 @@
 				7154CE00000000000000000F /* tu-154-ce-rmp-profile.cpp in Sources */,
 				E6959BB6F4822CD99A339DFB /* felis-742-pdc-profile.cpp in Sources */,
 				50CDF2EE08DE1FF62D96CA3F /* cl650-pdc-profile.cpp in Sources */,
+				A4C4A9300000000000000014 /* q4xp-pdc-profile.cpp in Sources */,
+				A4C4A9300000000000000054 /* rotatemd80-pdc-profile.cpp in Sources */,
+				A4C4A9300000000000000044 /* dwsim-atr72-pdc-profile.cpp in Sources */,
 				AEB000000000000000000032 /* aerobask-phenom-pdc-profile.cpp in Sources */,
 				7154CE00000000000000000B /* tu-154-ce-pdc-profile.cpp in Sources */,
 				49FAA1E3ABCDC6A1E2718082 /* felis-742-pap3-mcp-profile.cpp in Sources */,
@@ -1690,6 +1728,8 @@
 				AEB000000000000000000022 /* aerobask-phenom-pap3-mcp-profile.cpp in Sources */,
 				7154CE000000000000000007 /* tu-154-ce-pap3-mcp-profile.cpp in Sources */,
 				A4C4A9300000000000000004 /* q4xp-pap3-mcp-profile.cpp in Sources */,
+				A4C4A9300000000000000034 /* rotatemd80-pap3-mcp-profile.cpp in Sources */,
+				A4C4A9300000000000000024 /* dwsim-atr72-pap3-mcp-profile.cpp in Sources */,
 				F6C2086B2FC9702A006973EE /* rotatemd11-fcu-efis-profile.cpp in Sources */,
 				F6C6E0322E8D5DAA00558F46 /* zibo-pap3-mcp-profile.cpp in Sources */,
 				98EC64D8A3396AA09FD9638E /* toliss-pap3-mcp-profile.cpp in Sources */,

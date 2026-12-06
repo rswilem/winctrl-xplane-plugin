@@ -2,6 +2,7 @@
 
 #include "dataref.h"
 #include "product-fmc.h"
+#include "felis-fuel-progress.h"
 
 #include <algorithm>
 #include <utility>
@@ -266,6 +267,10 @@ void Felis742FMCProfile::mapCharacter(std::vector<uint8_t> *buffer, uint8_t char
     }
 }
 
+bool Felis742FMCProfile::needsPeriodicDisplayRefresh() const {
+    return fuelProgressActive && std::chrono::steady_clock::now() - fuelSampleTime >= std::chrono::seconds(1);
+}
+
 void Felis742FMCProfile::updatePage(std::vector<std::vector<char>> &page) {
     page = std::vector<std::vector<char>>(ProductFMC::PageLines, std::vector<char>(ProductFMC::PageCharsPerLine * ProductFMC::PageBytesPerChar, ' '));
 
@@ -280,6 +285,8 @@ void Felis742FMCProfile::updatePage(std::vector<std::vector<char>> &page) {
     };
 
     auto datarefManager = Dataref::getInstance();
+    FelisFuel::Lines rawLines{};
+    std::array<std::vector<unsigned char>, 14> rawStyles{};
     for (int lineNum = 0; lineNum < static_cast<int>(ProductFMC::PageLines); ++lineNum) {
         std::string text = datarefManager->getCached<std::string>((prefix + "_text_line" + std::to_string(lineNum)).c_str());
         if (text.empty()) {
@@ -296,6 +303,8 @@ void Felis742FMCProfile::updatePage(std::vector<std::vector<char>> &page) {
             }
         }
 
+        rawLines[lineNum] = text;
+        rawStyles[lineNum] = styleBytes;
         for (int i = 0; i < static_cast<int>(text.size()) && i < static_cast<int>(ProductFMC::PageCharsPerLine); ++i) {
             char c = text[i];
             if (c == 0x00) {
@@ -309,6 +318,58 @@ void Felis742FMCProfile::updatePage(std::vector<std::vector<char>> &page) {
             bool fontSmall = (style & 0x80) == 0;
             product->writeLineToPage(page, lineNum, i, std::string(1, c), style & 0x47, fontSmall);
         }
+    }
+
+    // Display-only enhancement. The stock FMS remains authoritative.
+    auto col = FelisFuel::fuelColumn(rawLines);
+    if (!col) {
+        fuelProgressActive = false;
+        fuelKg = flowKgSec = -1;
+        previousTo.clear(); previousMinutes.reset();
+        lastRecordedWaypoint.clear(); lastRecordedFuel.reset();
+        return;
+    }
+    auto now = std::chrono::steady_clock::now();
+    double dt = std::chrono::duration<double>(now - fuelSampleTime).count();
+    if (!fuelProgressActive || dt >= 1.0) {
+        fuelProgressActive = true;
+        fuelSampleTime = now;
+        double newFuel = datarefManager->get<float>("sim/flightmodel/weight/m_fuel_total");
+        auto ff = datarefManager->get<std::vector<float>>("sim/flightmodel/engine/ENGN_FF_");
+        bool grounded = datarefManager->get<bool>("sim/flightmodel/failures/onground_any");
+        double sum = 0;
+        bool valid = ff.size() >= 4 && std::isfinite(newFuel) && newFuel > 0 && newFuel <= 250000 && !grounded;
+        if (valid) for (int i=0; i<4; ++i) {
+            if (!std::isfinite(ff[i]) || ff[i]<0) valid=false;
+            sum += ff[i];
+        }
+        if (!valid || sum<=0 || sum>30) {
+            fuelKg = flowKgSec = -1;
+            previousTo.clear(); previousMinutes.reset();
+            lastRecordedWaypoint.clear(); lastRecordedFuel.reset();
+        } else {
+            auto to = FelisFuel::waypoint(rawLines[4]);
+            auto last = FelisFuel::waypoint(rawLines[2]);
+            auto eta = FelisFuel::minutes(FelisFuel::cells(rawLines[4]).substr(0,*col));
+            bool continuous = dt <= 5 && fuelKg>=0 && newFuel<=fuelKg+1 && newFuel>=fuelKg-500;
+            if (!continuous) { previousTo.clear(); previousMinutes.reset(); lastRecordedWaypoint.clear(); lastRecordedFuel.reset(); }
+            if (continuous && !previousTo.empty() && to!=previousTo && last==previousTo && previousMinutes && *previousMinutes<=1) {
+                lastRecordedWaypoint=last; lastRecordedFuel=newFuel;
+            }
+            if (last!=lastRecordedWaypoint) lastRecordedFuel.reset();
+            previousTo=to; previousMinutes=eta;
+            fuelKg=newFuel;
+            flowKgSec=(!continuous || flowKgSec<=0) ? sum : flowKgSec+(sum-flowKgSec)*(1-std::exp(-dt/15.0));
+        }
+    }
+    auto last = FelisFuel::waypoint(rawLines[2]);
+    for (const auto& edit : FelisFuel::makeEdits(rawLines,fuelKg,flowKgSec,last==lastRecordedWaypoint ? lastRecordedFuel : std::nullopt)) {
+        // Match the native label/row colour and use the existing hardware font.
+        const auto& styles=rawStyles[edit.row];
+        auto pos=rawLines[edit.row].find_first_not_of(" ");
+        unsigned char style=pos<styles.size() ? styles[pos] : 0x04;
+        if (edit.small && edit.col < static_cast<int>(styles.size())) style=styles[edit.col];
+        product->writeLineToPage(page, edit.row, edit.col, edit.text, style & 0x47, edit.small);
     }
 }
 

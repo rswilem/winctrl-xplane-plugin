@@ -336,12 +336,16 @@
 		7154CE000000000000000007 /* tu-154-ce-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7154CE000000000000000006 /* tu-154-ce-pap3-mcp-profile.cpp */; };
 		AEB000000000000000000031 /* aerobask-phenom-pdc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AEB00000000000000000003C /* aerobask-phenom-pdc-profile.cpp */; };
 		7154CE00000000000000000C /* tu-154-ce-pdc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7154CE00000000000000000A /* tu-154-ce-pdc-profile.cpp */; };
+		4D1100000000000000000003 /* rotatemd11-pdc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4D1100000000000000000002 /* rotatemd11-pdc-profile.cpp */; };
+		4D1100000000000000000004 /* rotatemd11-pdc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4D1100000000000000000002 /* rotatemd11-pdc-profile.cpp */; };
 		AEB000000000000000000032 /* aerobask-phenom-pdc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AEB00000000000000000003C /* aerobask-phenom-pdc-profile.cpp */; };
 		7154CE00000000000000000B /* tu-154-ce-pdc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7154CE00000000000000000A /* tu-154-ce-pdc-profile.cpp */; };
 		AEB000000000000000000041 /* aerobask-phenom-rmp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AEB00000000000000000004C /* aerobask-phenom-rmp-profile.cpp */; };
 		A333A0000000000000000003 /* laminar-a333-rmp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A333A0000000000000000002 /* laminar-a333-rmp-profile.cpp */; };
 		A333A0000000000000000004 /* laminar-a333-rmp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A333A0000000000000000002 /* laminar-a333-rmp-profile.cpp */; };
 		7154CE000000000000000010 /* tu-154-ce-rmp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7154CE00000000000000000E /* tu-154-ce-rmp-profile.cpp */; };
+		4D1100000000000000000007 /* rotatemd11-rmp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4D1100000000000000000006 /* rotatemd11-rmp-profile.cpp */; };
+		4D1100000000000000000008 /* rotatemd11-rmp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4D1100000000000000000006 /* rotatemd11-rmp-profile.cpp */; };
 		AEB000000000000000000042 /* aerobask-phenom-rmp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AEB00000000000000000004C /* aerobask-phenom-rmp-profile.cpp */; };
 		7154CE00000000000000000F /* tu-154-ce-rmp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7154CE00000000000000000E /* tu-154-ce-rmp-profile.cpp */; };
 /* End PBXBuildFile section */
@@ -696,12 +700,16 @@
 		7154CE000000000000000009 /* tu-154-ce-pdc-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "tu-154-ce-pdc-profile.h"; sourceTree = "<group>"; };
 		AEB00000000000000000003C /* aerobask-phenom-pdc-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "aerobask-phenom-pdc-profile.cpp"; sourceTree = "<group>"; };
 		7154CE00000000000000000A /* tu-154-ce-pdc-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "tu-154-ce-pdc-profile.cpp"; sourceTree = "<group>"; };
+		4D1100000000000000000001 /* rotatemd11-pdc-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "rotatemd11-pdc-profile.h"; sourceTree = "<group>"; };
+		4D1100000000000000000002 /* rotatemd11-pdc-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "rotatemd11-pdc-profile.cpp"; sourceTree = "<group>"; };
 		AEB00000000000000000004A /* aerobask-phenom-rmp-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "aerobask-phenom-rmp-profile.h"; sourceTree = "<group>"; };
 		7154CE00000000000000000D /* tu-154-ce-rmp-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "tu-154-ce-rmp-profile.h"; sourceTree = "<group>"; };
 		AEB00000000000000000004C /* aerobask-phenom-rmp-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "aerobask-phenom-rmp-profile.cpp"; sourceTree = "<group>"; };
 		A333A0000000000000000001 /* laminar-a333-rmp-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "laminar-a333-rmp-profile.h"; sourceTree = "<group>"; };
 		A333A0000000000000000002 /* laminar-a333-rmp-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "laminar-a333-rmp-profile.cpp"; sourceTree = "<group>"; };
 		7154CE00000000000000000E /* tu-154-ce-rmp-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "tu-154-ce-rmp-profile.cpp"; sourceTree = "<group>"; };
+		4D1100000000000000000005 /* rotatemd11-rmp-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "rotatemd11-rmp-profile.h"; sourceTree = "<group>"; };
+		4D1100000000000000000006 /* rotatemd11-rmp-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "rotatemd11-rmp-profile.cpp"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -766,6 +774,8 @@
 				A333A0000000000000000001 /* laminar-a333-rmp-profile.h */,
 				A333A0000000000000000002 /* laminar-a333-rmp-profile.cpp */,
 				7154CE00000000000000000E /* tu-154-ce-rmp-profile.cpp */,
+				4D1100000000000000000005 /* rotatemd11-rmp-profile.h */,
+				4D1100000000000000000006 /* rotatemd11-rmp-profile.cpp */,
 			);
 			path = profiles;
 			sourceTree = "<group>";
@@ -1294,6 +1304,8 @@
 				7154CE000000000000000009 /* tu-154-ce-pdc-profile.h */,
 				AEB00000000000000000003C /* aerobask-phenom-pdc-profile.cpp */,
 				7154CE00000000000000000A /* tu-154-ce-pdc-profile.cpp */,
+				4D1100000000000000000001 /* rotatemd11-pdc-profile.h */,
+				4D1100000000000000000002 /* rotatemd11-pdc-profile.cpp */,
 				F6CC2B512F0E5F4B00C0A4D8 /* ff767-pdc-profile.h */,
 				F6CC2B4D2F0E5F4B00C0A4D8 /* ff777-pdc-profile.h */,
 				F6CC2B522F0E5F4B00C0A4D8 /* ff767-pdc-profile.cpp */,
@@ -1446,6 +1458,7 @@
 				AEB000000000000000000041 /* aerobask-phenom-rmp-profile.cpp in Sources */,
 				A333A0000000000000000003 /* laminar-a333-rmp-profile.cpp in Sources */,
 				7154CE000000000000000010 /* tu-154-ce-rmp-profile.cpp in Sources */,
+				4D1100000000000000000007 /* rotatemd11-rmp-profile.cpp in Sources */,
 				E4DCF2C8EA1EAB8A4BBD9F84 /* felis-742-pdc-profile.cpp in Sources */,
 				F52BEC894112874685541B32 /* cl650-pdc-profile.cpp in Sources */,
 				A4C4A9300000000000000013 /* q4xp-pdc-profile.cpp in Sources */,
@@ -1453,6 +1466,7 @@
 				A4C4A9300000000000000043 /* dwsim-atr72-pdc-profile.cpp in Sources */,
 				AEB000000000000000000031 /* aerobask-phenom-pdc-profile.cpp in Sources */,
 				7154CE00000000000000000C /* tu-154-ce-pdc-profile.cpp in Sources */,
+				4D1100000000000000000003 /* rotatemd11-pdc-profile.cpp in Sources */,
 				E7184EB78A4EA145D27D068B /* felis-742-pap3-mcp-profile.cpp in Sources */,
 				4730B226291199DA6328D3F6 /* cl650-pap3-mcp-profile.cpp in Sources */,
 				C2A2E8B2497C3FA12C29D5EC /* felis-742-fmc-profile.cpp in Sources */,
@@ -1614,6 +1628,7 @@
 				AEB000000000000000000042 /* aerobask-phenom-rmp-profile.cpp in Sources */,
 				A333A0000000000000000004 /* laminar-a333-rmp-profile.cpp in Sources */,
 				7154CE00000000000000000F /* tu-154-ce-rmp-profile.cpp in Sources */,
+				4D1100000000000000000008 /* rotatemd11-rmp-profile.cpp in Sources */,
 				E6959BB6F4822CD99A339DFB /* felis-742-pdc-profile.cpp in Sources */,
 				50CDF2EE08DE1FF62D96CA3F /* cl650-pdc-profile.cpp in Sources */,
 				A4C4A9300000000000000014 /* q4xp-pdc-profile.cpp in Sources */,
@@ -1621,6 +1636,7 @@
 				A4C4A9300000000000000044 /* dwsim-atr72-pdc-profile.cpp in Sources */,
 				AEB000000000000000000032 /* aerobask-phenom-pdc-profile.cpp in Sources */,
 				7154CE00000000000000000B /* tu-154-ce-pdc-profile.cpp in Sources */,
+				4D1100000000000000000004 /* rotatemd11-pdc-profile.cpp in Sources */,
 				49FAA1E3ABCDC6A1E2718082 /* felis-742-pap3-mcp-profile.cpp in Sources */,
 				9B7934BAE381C955E8AC693A /* cl650-pap3-mcp-profile.cpp in Sources */,
 				57EF9E58E791B83B5E22627D /* felis-742-fmc-profile.cpp in Sources */,

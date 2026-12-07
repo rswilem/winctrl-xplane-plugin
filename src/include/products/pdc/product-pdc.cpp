@@ -12,6 +12,7 @@
 #include "profiles/q4xp-pdc-profile.h"
 #include "profiles/dwsim-atr72-pdc-profile.h"
 #include "profiles/rotatemd80-pdc-profile.h"
+#include "profiles/rotatemd11-pdc-profile.h"
 #include "profiles/toliss-pdc-profile.h"
 #include "profiles/tu-154-ce-pdc-profile.h"
 #include "profiles/xcrafts-ejets-pdc-profile.h"
@@ -132,6 +133,9 @@ void ProductPDC::setProfileForCurrentAircraft() {
         profileReady = true;
     } else if (Tu154CEPDCProfile::IsEligible()) {
         profile = new Tu154CEPDCProfile(this);
+        profileReady = true;
+    } else if (RotateMD11PDCProfile::IsEligible()) {
+        profile = new RotateMD11PDCProfile(this);
         profileReady = true;
     } else if (CL650PDCProfile::IsEligible()) {
         profile = new CL650PDCProfile(this);

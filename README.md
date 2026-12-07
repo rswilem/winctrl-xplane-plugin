@@ -44,7 +44,7 @@ The matrix below shows device and aircraft compatibility. Aircraft are listed ve
 | **FlightFactor 777** | &check; | &check; | &check; | &check; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; | &check; | &check; |
 | **FlightFactor A350 V1** | &check; | &nbsp; | &nbsp; | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; |
 | **FlightFactor A320 ultimate (XP11)** | &check; | &nbsp; | &nbsp; | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; |
-| **Rotate MD-11** | &check; | &check; | &nbsp; | &check; | &nbsp; | &check; | &check; | &nbsp; | &nbsp; | &check; | &check; | &check; |
+| **Rotate MD-11** | &check; | &check; | &check; | &check; | &nbsp; | &check; | &check; | &check; | &nbsp; | &check; | &check; | &check; |
 | **IXEG 737** | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; |
 | **FPS 747-800i V2 (SSG) and V3** | &check; | &check; | &check; | &check; | &nbsp; | &nbsp; | &check; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; |
 | **JustFlight 146** | &check; | &nbsp; | &nbsp; | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; |

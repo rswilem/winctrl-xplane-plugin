@@ -9,6 +9,7 @@
 #include "profiles/ff777-rmp-profile.h"
 #include "profiles/laminar-a333-rmp-profile.h"
 #include "profiles/pa28-rmp-profile.h"
+#include "profiles/rotatemd11-rmp-profile.h"
 #include "profiles/toliss-rmp-profile.h"
 #include "profiles/tu-154-ce-rmp-profile.h"
 #include "profiles/zibo-rmp-profile.h"
@@ -87,6 +88,9 @@ void ProductRMP::setProfileForCurrentAircraft() {
         profileReady = true;
     } else if (Tu154CERMPProfile::IsEligible()) {
         profile = new Tu154CERMPProfile(this);
+        profileReady = true;
+    } else if (RotateMD11RMPProfile::IsEligible()) {
+        profile = new RotateMD11RMPProfile(this);
         profileReady = true;
     } else if (CL650RMPProfile::IsEligible()) {
         profile = new CL650RMPProfile(this);

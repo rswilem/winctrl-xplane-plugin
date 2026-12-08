@@ -58,7 +58,6 @@ static uint8_t brightnessToLed(float level) {
 }
 
 DWSimATR72FCUEfisProfile::DWSimATR72FCUEfisProfile(ProductFCUEfis *product) : FCUEfisAircraftProfile(product) {
-    // XPLMDebugString("WINCTRL: ATR FCU/EFIS profile loaded\n");
 
     myVarRef = XPLMRegisterDataAccessor(
         "winctrl/TRACK_TOGGLE",
@@ -71,10 +70,6 @@ DWSimATR72FCUEfisProfile::DWSimATR72FCUEfisProfile(ProductFCUEfis *product) : FC
         nullptr, nullptr,          // float array
         nullptr, nullptr,          // data
         this, this);               // refcon read / write
-
-// Retroilluminazione pulsanti: il dataref fornisce un valore da 0 a 1,
-
-    // product->setLedBrightness(FCUEfisLed::AP2_GREEN, 0);
 
 
     Dataref::getInstance()->monitorExistingDataref<float>("DWSim/ATR_Series/lit/cockpit/mipPed/brightness", [product](float brightness) {
@@ -177,8 +172,6 @@ const std::unordered_map<uint16_t, FCUEfisButtonDef> &DWSimATR72FCUEfisProfile::
         {12, {"SPD PULL", "DWSim/ATR_Series/commands/front/icp/left/autoManPushButton/toggle"}},
 
         // Heading encoder
-        // {13, {"HDG DEC",  "DWSim/ATR_Series/commands/front/afcs/headingKnob/rotateLeft"}},
-        // {14, {"HDG INC",  "DWSim/ATR_Series/commands/front/afcs/headingKnob/rotateRight"}},
         {13, {"HDG DEC",  "DWSim/ATR_Series/commands/front/afcs/headingKnob/rotateLeft",  FCUEfisDatarefType::EXECUTE_CMD_ONCE}},
         {14, {"HDG INC",  "DWSim/ATR_Series/commands/front/afcs/headingKnob/rotateRight", FCUEfisDatarefType::EXECUTE_CMD_ONCE}},
         {15, {"HDG PUSH", "DWSim/ATR_Series/commands/front/afcs/headingKnob/push"}},
@@ -195,30 +188,20 @@ const std::unordered_map<uint16_t, FCUEfisButtonDef> &DWSimATR72FCUEfisProfile::
         {22, {"VS INC",  "DWSim/ATR_Series/commands/front/afcs/vsSpeed/rotateUp"}},
         {23, {"VS PUSH", "DWSim/ATR_Series/commands/front/afcs/altPushButton"}},
         {24, {"VS PULL", "DWSim/ATR_Series/commands/front/afcs/vsPushButton"}},
-//sim/cockpit2/EFIS/map_range_nm
-
-
-
-        // {32, {"L_FD", "DWSim/ATR_Series/datarefs/front/afcs/vilsKnobLeft/rotation", FCUEfisDatarefType::SET_VALUE, 0}},
-        //{33, {"L_LS", "DWSim/ATR_Series/datarefs/front/afcs/vilsKnobLeft/rotation", FCUEfisDatarefType::ADJUST_VALUE, 1}},
-
-        // EFIS Left — Baro
-//DWSim/ATR_Series/commands/front/afcs/vilsKnobLeft/rotateLeft
-//DWSim/ATR_Series/commands/front/afcs/vilsKnobLeft/rotateRight
 
         // {32, {"L_FD", "toliss_airbus/fd1_push"}},
         {33, {"L_LS", "DWSim/ATR_Series/datarefs/front/afcs/vilsKnobLeft/rotation", FCUEfisDatarefType::TOGGLE_VALUE, 0}},
-        // {34, {"L_CSTR", "toliss_airbus/dispcommands/CaptCstrPushButton"}},
-        // {35, {"L_WPT", "toliss_airbus/dispcommands/CaptWptPushButton"}},
-        // {36, {"L_VOR.D", "toliss_airbus/dispcommands/CaptVorDPushButton"}},
-        // {37, {"L_NDB", "toliss_airbus/dispcommands/CaptNdbPushButton"}},
-        // {38, {"L_ARPT", "toliss_airbus/dispcommands/CaptArptPushButton"}},
+        // {34, {"L_CSTR", ""}},
+        // {35, {"L_WPT", ""}},
+        // {36, {"L_VOR.D", ""}},
+        // {37, {"L_NDB", ""}},
+        // {38, {"L_ARPT", ""}},
         {39, {"L_STD PUSH", "DWSim/ATR_Series/commands/front/icp/left/baroSetRotationKnob/push"}},
         {40, {"L_STD PULL", "DWSim/ATR_Series/commands/front/icp/left/baroSetRotationKnob/push"}},
         {41, {"L_BARO DEC", "DWSim/ATR_Series/commands/front/icp/left/baroSetRotationKnob/rotateLeft"}},
         {42, {"L_BARO INC", "DWSim/ATR_Series/commands/front/icp/left/baroSetRotationKnob/rotateRight"}},
-        // {43, {"L_inHg", "AirbusFBW/BaroUnitCapt", FCUEfisDatarefType::SET_VALUE, 0.0}},
-        // {44, {"L_hPa", "AirbusFBW/BaroUnitCapt", FCUEfisDatarefType::SET_VALUE, 1.0}},
+        // {43, {"L_inHg", "", FCUEfisDatarefType::SET_VALUE, 0.0}},
+        // {44, {"L_hPa", "", FCUEfisDatarefType::SET_VALUE, 1.0}},
         {45, {"L_MODE LS", "DWSim/ATR_Series/commands/efcpl/mfd/nd_toggle", FCUEfisDatarefType::EXECUTE_CMD_ONCE}},
         {46, {"L_MODE VOR", "DWSim/ATR_Series/commands/efcpl/mfd/sys_toggle", FCUEfisDatarefType::EXECUTE_CMD_ONCE}},
         {47, {"L_MODE NAV", "DWSim/ATR_Series/commands/efcpl/mfd/perf_toggle", FCUEfisDatarefType::EXECUTE_CMD_ONCE}},
@@ -288,10 +271,6 @@ void DWSimATR72FCUEfisProfile::updateDisplayData(FCUDisplayData &data) {
         oss << std::setw(3) << std::setfill('0') << hdgInt;
         data.heading = oss.str();
     }
-
-
-    // data.headingHdg = true;
-    // data.headingTrk = false;
     data.headingLat = false;
     data.hdgManaged = false;
 
@@ -312,7 +291,7 @@ void DWSimATR72FCUEfisProfile::updateDisplayData(FCUDisplayData &data) {
     float vs = datarefManager->getCached<float>(ATR_VS_SEL.c_str());
     {
         if (vsDashed) {
-        // When dashed, show 5 dashes with minus sign
+            // When dashed, show 5 dashes with minus sign
             data.verticalSpeed = "-----";
             data.vsSign = false;          // Show minus sign for dashes
             data.vsHorizontalLine = false; // Show horizontal line only when VS is non-zero
@@ -345,7 +324,7 @@ void DWSimATR72FCUEfisProfile::updateDisplayData(FCUDisplayData &data) {
         data.efisLeft.setBaro(baro1, false);
     }
 
-    bool isStd2 = datarefManager->getCached<bool>("DWSim/ATR_Series/afcs/baro_std_capt");
+    bool isStd2 = datarefManager->getCached<bool>("DWSim/ATR_Series/afcs/baro_std_fo");
     float baro2 = datarefManager->getCached<float>(ATR_BARO_RIGHT.c_str());
     data.efisRight.baro = "";
     data.efisRight.displayEnabled = true;
@@ -375,26 +354,10 @@ void DWSimATR72FCUEfisProfile::buttonPressed(const FCUEfisButtonDef *button, XPL
     }
 
     if (phase == xplm_CommandBegin && (button->datarefType == FCUEfisDatarefType::BAROMETER_PILOT || button->datarefType == FCUEfisDatarefType::BAROMETER_FO)) {
-        // bool isCaptain = button->datarefType == FCUEfisDatarefType::BAROMETER_PILOT;
         bool isStd = datarefManager->getCached<bool>("DWSim/ATR_Series/afcs/baro_std_capt");
         if (isStd) {
             return;
         }
-
-        // bool isBaroHpa = datarefManager->getCached<bool>(isCaptain ? "AirbusFBW/BaroUnitCapt" : "AirbusFBW/BaroUnitFO");
-        // const char *datarefName = isCaptain ? "sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot" : "sim/cockpit2/gauges/actuators/barometer_setting_in_hg_copilot";
-        // float baroValue = datarefManager->getCached<float>(datarefName);
-        // bool increase = button->value > 0;
-
-        // if (isBaroHpa) {
-        //     float hpaValue = baroValue * 33.8639f;
-        //     hpaValue += increase ? 1.0f : -1.0f;
-        //     baroValue = hpaValue / 33.8639f;
-        // } else {
-        //     baroValue += increase ? 0.01f : -0.01f;
-        // }
-
-        // datarefManager->set<float>(datarefName, baroValue);
     } else if (phase == xplm_CommandBegin && button->datarefType == FCUEfisDatarefType::ADJUST_VALUE) {
         float current = datarefManager->get<float>(button->dataref.c_str());
         datarefManager->set<float>(button->dataref.c_str(), current + static_cast<float>(button->value));
@@ -425,7 +388,6 @@ void DWSimATR72FCUEfisProfile::buttonPressed(const FCUEfisButtonDef *button, XPL
                 command = ATR_CRS_KNOB_RIGHT;
             }
         }
-        // datarefManager->executeCommand(button->dataref.c_str());
         if (!command.empty()) {
             datarefManager->executeCommand(command.c_str());
         }

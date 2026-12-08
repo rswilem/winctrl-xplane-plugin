@@ -22,26 +22,32 @@ static const std::string ATR_VS_SEL = "DWSim/ATR_Series/afcs/vs_target_fpm";
 static const std::string ATR_BARO_LEFT = "sim/cockpit/misc/barometer_setting";
 static const std::string ATR_BARO_RIGHT = "sim/cockpit/misc/barometer_setting2";
 static const std::string ATR_BARO_STD_CAPT = "DWSim/ATR_Series/afcs/baro_std_capt";
-static const std::string ATR_MY_VAR = "winctrl/TRACK_TOGGLE";
+static const std::string ATR_TRACK_TOGGLE = "winctrl/TRACK_TOGGLE";
+// static const std::string ATR_TRACK_TOGGLE = "TRACK_TOGGLE";
 
 static const std::string ATR_HDG_KNOB_LEFT  = "DWSim/ATR_Series/commands/front/afcs/headingKnob/rotateLeft";
 static const std::string ATR_HDG_KNOB_RIGHT = "DWSim/ATR_Series/commands/front/afcs/headingKnob/rotateRight";
+static const std::string ATR_ALT_KNOB_LEFT  = "DWSim/ATR_Series/commands/front/afcs/altSel/rotateLeft";
+static const std::string ATR_ALT_KNOB_RIGHT = "DWSim/ATR_Series/commands/front/afcs/altSel/rotateRight";
 
 static const std::string ATR_CRS_KNOB_LEFT  = "DWSim/ATR_Series/commands/front/afcs/courseKnobLeft/rotateLeft";
 static const std::string ATR_CRS_KNOB_RIGHT = "DWSim/ATR_Series/commands/front/afcs/courseKnobLeft/rotateRight";
+static const std::string ATR_ALT_STEP_100   = "WINCTRL_ALT_STEP_100";    // segnaposto, non e' un dataref
+static const std::string ATR_ALT_STEP_1000  = "WINCTRL_ALT_STEP_1000";   // segnaposto, non e' un dataref
 
-static bool myVar = false;
-static XPLMDataRef myVarRef = nullptr;
+static bool gAltStep1000 = false;   // false = 100 ft, true = 1000 ft
+static bool trackMode = false;
 
-//  sim/cockpit2/switches/custom_slider_on
-static int readMyVar(void * /*refcon*/) {
-    return myVar ? 1 : 0;
+static XPLMDataRef trackModeRef = nullptr;
+
+static int readTrackMode(void * /*refcon*/) {
+    return trackMode ? 1 : 0;
 }
 
-static void writeMyVar(void * /*refcon*/, int value) {
-    myVar = (value != 0);
-}
+static void writeTrackMode(void * /*refcon*/, int value) {
+    trackMode = (value != 0);
 
+}
 //DWSim/ATR_Series/commands/efcpl/mfd/perf_toggle
 //DWSim/ATR_Series/commands/efcpl/mfd/map_toggle
 //DWSim/ATR_Series/commands/efcpl/mfd/perf_toggle
@@ -58,18 +64,17 @@ static uint8_t brightnessToLed(float level) {
 }
 
 DWSimATR72FCUEfisProfile::DWSimATR72FCUEfisProfile(ProductFCUEfis *product) : FCUEfisAircraftProfile(product) {
-
-    myVarRef = XPLMRegisterDataAccessor(
-        "winctrl/TRACK_TOGGLE",
+    trackModeRef = XPLMRegisterDataAccessor(
+        ATR_TRACK_TOGGLE.c_str(),
         xplmType_Int,
-        1,                         // scrivibile
-        readMyVar, writeMyVar,     // int
-        nullptr, nullptr,          // float
-        nullptr, nullptr,          // double
-        nullptr, nullptr,          // int array
-        nullptr, nullptr,          // float array
-        nullptr, nullptr,          // data
-        this, this);               // refcon read / write
+        1,                           // scrivibile
+        readTrackMode, writeTrackMode, // int
+        nullptr, nullptr,            // float
+        nullptr, nullptr,            // double
+        nullptr, nullptr,            // int array
+        nullptr, nullptr,            // float array
+        nullptr, nullptr,            // data
+        nullptr, nullptr);           // refcon
 
 
     Dataref::getInstance()->monitorExistingDataref<float>("DWSim/ATR_Series/lit/cockpit/mipPed/brightness", [product](float brightness) {
@@ -84,10 +89,15 @@ DWSimATR72FCUEfisProfile::DWSimATR72FCUEfisProfile(ProductFCUEfis *product) : FC
         this);
 
     Dataref::getInstance()->monitorExistingDataref<int>("DWSim/ATR_Series/datarefs/front/afcs/vilsKnobLeft/rotation", [product](int engaged) {
-        product->setLedBrightness(FCUEfisLed::EFISL_LS_GREEN, engaged == 1 ? 255 : 0);
+        product->setLedBrightness(FCUEfisLed::EFISL_LS_GREEN, engaged ? 255 : 0);
     },
         this);
     
+    Dataref::getInstance()->monitorExistingDataref<int>("DWSim/ATR_Series/afcs/fd_capt", [product](int engaged) {
+        product->setLedBrightness(FCUEfisLed::EFISL_FD_GREEN, engaged ? 255 : 0);
+    },
+        this);
+
     Dataref::getInstance()->monitorExistingDataref<int>("DWSim/ATR_Series/afcs/ap_engaged", [product](int engaged) {
         product->setLedBrightness(FCUEfisLed::AP1_GREEN, engaged ? 255 : 0);
     },
@@ -118,9 +128,9 @@ DWSimATR72FCUEfisProfile::DWSimATR72FCUEfisProfile(ProductFCUEfis *product) : FC
 }
 
 DWSimATR72FCUEfisProfile::~DWSimATR72FCUEfisProfile() {
-    if (myVarRef) {
-        XPLMUnregisterDataAccessor(myVarRef);
-        myVarRef = nullptr;
+    if (trackModeRef) {
+        XPLMUnregisterDataAccessor(trackModeRef);
+        trackModeRef = nullptr;
     }
 }
 
@@ -138,7 +148,7 @@ const std::vector<std::string> &DWSimATR72FCUEfisProfile::displayDatarefs() cons
             ATR_BARO_RIGHT,
             ATR_SPD_MODE,
             "DWSim/ATR_Series/afcs/fma_vert_active",
-            ATR_MY_VAR,
+            ATR_TRACK_TOGGLE,
             ATR_CRS_CAPT_SEL,
         };
         if (!ATR_SPD_SEL.empty()) {
@@ -157,7 +167,7 @@ const std::unordered_map<uint16_t, FCUEfisButtonDef> &DWSimATR72FCUEfisProfile::
         // FCU buttons
         {0, {"MACH", "DWSim/ATR_Series/commands/front/133vm/warnPushButton/toggle"}},
         {1, {"LOC", "DWSim/ATR_Series/commands/front/afcs/navPushButton"}},
-        {2, {"TRK", "winctrl/TRACK_TOGGLE"}},
+        {2, {"TRK", ATR_TRACK_TOGGLE}},
         {3, {"AP1",  "DWSim/ATR_Series/commands/front/afcs/apPushButton"}},
         // {4, {"AP2",  "DWSim/ATR_Series/commands/front/afcs/apPushButton"}},
         {5, {"A/THR", "DWSim/ATR_Series/commands/front/afcs/ydPushButton"}},
@@ -178,7 +188,10 @@ const std::unordered_map<uint16_t, FCUEfisButtonDef> &DWSimATR72FCUEfisProfile::
         {16, {"HDG PULL", "DWSim/ATR_Series/commands/front/afcs/hdgPushButton"}},
 
         // Altitude encoder
-        {17, {"ALT DEC",  "DWSim/ATR_Series/commands/front/afcs/altSel/rotateLeft"}},
+        {17, {"ALT DEC",  ATR_ALT_KNOB_LEFT, FCUEfisDatarefType::EXECUTE_CMD_ONCE}},
+        {18, {"ALT INC",  ATR_ALT_KNOB_RIGHT, FCUEfisDatarefType::EXECUTE_CMD_ONCE}},
+        {19, {"ALT PUSH", "DWSim/ATR_Series/commands/front/afcs/altPushButton"}},
+        {20, {"ALT PULL", "DWSim/ATR_Series/commands/front/afcs/iasPushButton"}},
         {18, {"ALT INC",  "DWSim/ATR_Series/commands/front/afcs/altSel/rotateRight"}},
         {19, {"ALT PUSH", "DWSim/ATR_Series/commands/front/afcs/vnavPushButton"}},
         {20, {"ALT PULL", "DWSim/ATR_Series/commands/front/afcs/iasPushButton"}},
@@ -188,25 +201,32 @@ const std::unordered_map<uint16_t, FCUEfisButtonDef> &DWSimATR72FCUEfisProfile::
         {22, {"VS INC",  "DWSim/ATR_Series/commands/front/afcs/vsSpeed/rotateUp"}},
         {23, {"VS PUSH", "DWSim/ATR_Series/commands/front/afcs/altPushButton"}},
         {24, {"VS PULL", "DWSim/ATR_Series/commands/front/afcs/vsPushButton"}},
+        {25, {"ALT 100",  "WINCTRL_ALT_STEP_100",  FCUEfisDatarefType::EXECUTE_CMD_ONCE}},
+        {26, {"ALT 1000", "WINCTRL_ALT_STEP_1000", FCUEfisDatarefType::EXECUTE_CMD_ONCE}},
 
-        // {32, {"L_FD", "toliss_airbus/fd1_push"}},
+        {32, {"L_FD", "DWSim/ATR_Series/commands/front/afcs/left/fdPush"}},
         {33, {"L_LS", "DWSim/ATR_Series/datarefs/front/afcs/vilsKnobLeft/rotation", FCUEfisDatarefType::TOGGLE_VALUE, 0}},
-        // {34, {"L_CSTR", ""}},
-        // {35, {"L_WPT", ""}},
-        // {36, {"L_VOR.D", ""}},
-        // {37, {"L_NDB", ""}},
-        // {38, {"L_ARPT", ""}},
+        {34, {"L_CSTR", "DWSim/ATR_Series/commands/efcpl/mfd/nd_toggle"}},
+        {35, {"L_WPT", "DWSim/ATR_Series/commands/efcpl/mfd/sys_toggle"}},
+        {36, {"L_VOR.D", "DWSim/ATR_Series/commands/efcpl/nav/brg1_toggle"}},
+        {37, {"L_NDB", "DWSim/ATR_Series/commands/efcpl/mfd/perf_toggle"}},
+        {38, {"L_ARPT", "DWSim/ATR_Series/commands/efcpl/mfd/map_toggle"}},
         {39, {"L_STD PUSH", "DWSim/ATR_Series/commands/front/icp/left/baroSetRotationKnob/push"}},
         {40, {"L_STD PULL", "DWSim/ATR_Series/commands/front/icp/left/baroSetRotationKnob/push"}},
         {41, {"L_BARO DEC", "DWSim/ATR_Series/commands/front/icp/left/baroSetRotationKnob/rotateLeft"}},
         {42, {"L_BARO INC", "DWSim/ATR_Series/commands/front/icp/left/baroSetRotationKnob/rotateRight"}},
         // {43, {"L_inHg", "", FCUEfisDatarefType::SET_VALUE, 0.0}},
         // {44, {"L_hPa", "", FCUEfisDatarefType::SET_VALUE, 1.0}},
-        {45, {"L_MODE LS", "DWSim/ATR_Series/commands/efcpl/mfd/nd_toggle", FCUEfisDatarefType::EXECUTE_CMD_ONCE}},
-        {46, {"L_MODE VOR", "DWSim/ATR_Series/commands/efcpl/mfd/sys_toggle", FCUEfisDatarefType::EXECUTE_CMD_ONCE}},
-        {47, {"L_MODE NAV", "DWSim/ATR_Series/commands/efcpl/mfd/perf_toggle", FCUEfisDatarefType::EXECUTE_CMD_ONCE}},
-        {48, {"L_MODE ARC", "DWSim/ATR_Series/commands/efcpl/mfd/map_toggle", FCUEfisDatarefType::EXECUTE_CMD_ONCE}},
+        // DWSim/ATR_Series/commands/front/icp/left/innerRotationKnob/rotateLeft
+        // DWSim/ATR_Series/commands/front/icp/left/innerRotationKnob/rotateRight
+
+
+        // {45, {"L_MODE LS", "", FCUEfisDatarefType::EXECUTE_CMD_ONCE}},
+        // {46, {"L_MODE VOR", "", FCUEfisDatarefType::EXECUTE_CMD_ONCE}},
+        // {47, {"L_MODE NAV", "", FCUEfisDatarefType::EXECUTE_CMD_ONCE}},
+        // {48, {"L_MODE ARC", "", FCUEfisDatarefType::EXECUTE_CMD_ONCE}},
         // {49, {"L_MODE PLAN", "AirbusFBW/NDmodeCapt", FCUEfisDatarefType::SET_VALUE, 4.0}},
+
         //sim/cockpit2/EFIS/map_range_nm 4,10,20,40,80,160
         //sim/cockpit/switches/EFIS_map_range_selector
         //sim/cockpit2/EFIS/map_range 1,2,3,4,5,6 
@@ -257,7 +277,8 @@ void DWSimATR72FCUEfisProfile::updateDisplayData(FCUDisplayData &data) {
     data.spdMach = false;
 
     // HDG/TRK mode
-    data.headingTrk = datarefManager->getCached<bool>("winctrl/TRACK_TOGGLE");
+    data.headingTrk = datarefManager->getCached<bool>(ATR_TRACK_TOGGLE.c_str());
+    // data.headingTrk = trackMode;
     data.headingHdg = !data.headingTrk;
 
     // Heading
@@ -345,10 +366,18 @@ void DWSimATR72FCUEfisProfile::buttonPressed(const FCUEfisButtonDef *button, XPL
 
     auto datarefManager = Dataref::getInstance();
     
-    if (button->dataref == ATR_MY_VAR) {
+    // Selettore passo altitudine: 100 ft / 1000 ft
+    if (button->dataref == ATR_ALT_STEP_100 || button->dataref == ATR_ALT_STEP_1000) {
         if (phase == xplm_CommandBegin) {
-            bool current = datarefManager->getCached<bool>(ATR_MY_VAR.c_str());
-            datarefManager->set<bool>(ATR_MY_VAR.c_str(), !current);
+            gAltStep1000 = (button->dataref == ATR_ALT_STEP_1000);
+        }
+        return;
+    }
+    
+    if (button->dataref == ATR_TRACK_TOGGLE) {
+        if (phase == xplm_CommandBegin) {
+            bool current = datarefManager->getCached<bool>(ATR_TRACK_TOGGLE.c_str());
+            datarefManager->set<bool>(ATR_TRACK_TOGGLE.c_str(), !current);
         }
         return;
     }
@@ -379,8 +408,9 @@ void DWSimATR72FCUEfisProfile::buttonPressed(const FCUEfisButtonDef *button, XPL
         }
     } else if (phase == xplm_CommandBegin && button->datarefType == FCUEfisDatarefType::EXECUTE_CMD_ONCE) {
         std::string command = button->dataref;
+        int repeat = 1;
         // Rotazione HDG: con TRACK_TOGGLE true usa i comandi originali, altrimenti quelli alternativi
-        bool trackMode = datarefManager->get<int>(ATR_MY_VAR.c_str()) != 0;
+        bool trackMode = datarefManager->get<int>(ATR_TRACK_TOGGLE.c_str()) != 0;
         if (trackMode) {
             if (command == ATR_HDG_KNOB_LEFT) {
                 command = ATR_CRS_KNOB_LEFT;
@@ -388,8 +418,14 @@ void DWSimATR72FCUEfisProfile::buttonPressed(const FCUEfisButtonDef *button, XPL
                 command = ATR_CRS_KNOB_RIGHT;
             }
         }
+         // Rotazione ALT: con passo 1000 ripete il comando 10 volte (1 scatto = 100 ft)
+        if ((command == ATR_ALT_KNOB_LEFT || command == ATR_ALT_KNOB_RIGHT) && gAltStep1000) {
+            repeat = 10;
+        }
         if (!command.empty()) {
-            datarefManager->executeCommand(command.c_str());
+            for (int i = 0; i < repeat; ++i) {
+                datarefManager->executeCommand(command.c_str());
+            }
         }
     }
 }

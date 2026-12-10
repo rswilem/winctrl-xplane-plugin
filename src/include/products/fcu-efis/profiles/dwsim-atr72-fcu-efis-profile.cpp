@@ -9,21 +9,17 @@
 #include <sstream>
 #include <XPLMUtilities.h>
 
-// ---------------------------------------------------------------------------
-// Dataref dell'ATR 72-600 (DeltaWing). Da verificare in DataRefTool.
-// ---------------------------------------------------------------------------
 static const std::string ATR_ALT_SEL = "DWSim/ATR_Series/afcs/alt_sel_ft";
 static const std::string ATR_HDG_SEL = "DWSim/ATR_Series/afcs/hdg_sel_deg";
 static const std::string ATR_CRS_CAPT_SEL = "DWSim/ATR_Series/afcs/crs_capt_deg";
 static const std::string ATR_SPD_MODE = "DWSim/ATR_Series/afcs/spd_mode_auto";
-static const std::string ATR_CRS_FO_SEL = "DWSim/ATR_Series/afcs/crs_fo_deg";
 static const std::string ATR_SPD_SEL = "DWSim/ATR_Series/afcs/spd_target_kt";
 static const std::string ATR_VS_SEL = "DWSim/ATR_Series/afcs/vs_target_fpm";
 static const std::string ATR_BARO_LEFT = "sim/cockpit/misc/barometer_setting";
 static const std::string ATR_BARO_RIGHT = "sim/cockpit/misc/barometer_setting2";
 static const std::string ATR_BARO_STD_CAPT = "DWSim/ATR_Series/afcs/baro_std_capt";
-static const std::string ATR_TRACK_TOGGLE = "winctrl/TRACK_TOGGLE"; //"sim/autopilot/trkfpa" non so se sia usabile in DWSim, quindi creo un mio dataref per il toggle Track/HDG
-//static const std::string ATR_TRACK_TOGGLE = "sim/autopilot/trkfpa";
+static const std::string ATR_BARO_STD_FO = "DWSim/ATR_Series/afcs/baro_std_fo";
+static const std::string ATR_TRACK_TOGGLE = "winctrl/TRACK_TOGGLE";
 static const std::string ATR_HDG_KNOB_LEFT  = "DWSim/ATR_Series/commands/front/afcs/headingKnob/rotateLeft";
 static const std::string ATR_HDG_KNOB_RIGHT = "DWSim/ATR_Series/commands/front/afcs/headingKnob/rotateRight";
 static const std::string ATR_ALT_KNOB_LEFT  = "DWSim/ATR_Series/commands/front/afcs/altSel/rotateLeft";
@@ -34,7 +30,7 @@ static const std::string ATR_CRS_KNOB_RIGHT = "DWSim/ATR_Series/commands/front/a
 static const std::string ATR_ALT_STEP_100   = "WINCTRL_ALT_STEP_100";
 static const std::string ATR_ALT_STEP_1000  = "WINCTRL_ALT_STEP_1000";
 
-static bool gAltStep1000 = false;   // false = 100 ft, true = 1000 ft
+static bool gAltStep1000 = false;
 static bool trackMode = false;
 
 static XPLMDataRef trackModeRef = nullptr;
@@ -47,8 +43,6 @@ static void writeTrackMode(void * /*refcon*/, int value) {
     trackMode = (value != 0);
 }
 
-// Converte una luminosita' da 0..1 (anche 0.2, 0.3, ...) in un valore LED 0..255.
-// Valori fuori scala vengono limitati; valori non numerici diventano 0.
 static uint8_t brightnessToLed(float level) {
     if (!std::isfinite(level)) {
         return 0;
@@ -62,14 +56,14 @@ DWSimATR72FCUEfisProfile::DWSimATR72FCUEfisProfile(ProductFCUEfis *product) : FC
     trackModeRef = XPLMRegisterDataAccessor(
         ATR_TRACK_TOGGLE.c_str(),
         xplmType_Int,
-        1,                           // scrivibile
-        readTrackMode, writeTrackMode, // int
-        nullptr, nullptr,            // float
-        nullptr, nullptr,            // double
-        nullptr, nullptr,            // int array
-        nullptr, nullptr,            // float array
-        nullptr, nullptr,            // data
-        nullptr, nullptr);           // refcon
+        1,
+        readTrackMode, writeTrackMode,
+        nullptr, nullptr,
+        nullptr, nullptr,
+        nullptr, nullptr,
+        nullptr, nullptr,
+        nullptr, nullptr,
+        nullptr, nullptr);
 
 
     Dataref::getInstance()->monitorExistingDataref<float>("DWSim/ATR_Series/lit/cockpit/mipPed/brightness", [product](float brightness) {
@@ -137,6 +131,7 @@ const std::vector<std::string> &DWSimATR72FCUEfisProfile::displayDatarefs() cons
     static const std::vector<std::string> datarefs = [] {
         std::vector<std::string> list = {
             ATR_BARO_STD_CAPT,
+            ATR_BARO_STD_FO,
             ATR_ALT_SEL,
             ATR_HDG_SEL,
             ATR_BARO_LEFT,
@@ -186,9 +181,6 @@ const std::unordered_map<uint16_t, FCUEfisButtonDef> &DWSimATR72FCUEfisProfile::
         {17, {"ALT DEC",  ATR_ALT_KNOB_LEFT, FCUEfisDatarefType::EXECUTE_CMD_ONCE}},
         {18, {"ALT INC",  ATR_ALT_KNOB_RIGHT, FCUEfisDatarefType::EXECUTE_CMD_ONCE}},
         {19, {"ALT PUSH", "DWSim/ATR_Series/commands/front/afcs/altPushButton"}},
-        {20, {"ALT PULL", "DWSim/ATR_Series/commands/front/afcs/iasPushButton"}},
-        {18, {"ALT INC",  "DWSim/ATR_Series/commands/front/afcs/altSel/rotateRight"}},
-        {19, {"ALT PUSH", "DWSim/ATR_Series/commands/front/afcs/vnavPushButton"}},
         {20, {"ALT PULL", "DWSim/ATR_Series/commands/front/afcs/iasPushButton"}},
 
         // Vertical Speed encoder
@@ -272,10 +264,9 @@ void DWSimATR72FCUEfisProfile::updateDisplayData(FCUDisplayData &data) {
     float vs = datarefManager->getCached<float>(ATR_VS_SEL.c_str());
     {
         if (vsDashed) {
-            // When dashed, show 5 dashes with minus sign
             data.verticalSpeed = "-----";
-            data.vsSign = false;          // Show minus sign for dashes
-            data.vsHorizontalLine = false; // Show horizontal line only when VS is non-zero
+            data.vsSign = false;
+            data.vsHorizontalLine = false;
         } else {
             int vsAbs = std::min(9999, static_cast<int>(std::round(std::abs(vs))));
             std::ostringstream oss;
@@ -292,10 +283,9 @@ void DWSimATR72FCUEfisProfile::updateDisplayData(FCUDisplayData &data) {
     data.vsMode = true;
     data.fpaMode = false;
     data.vsIndication = true;
-    // data.vsVerticalLine = false;
 
     // EFIS Baro
-    bool isStd1 = datarefManager->getCached<bool>("DWSim/ATR_Series/afcs/baro_std_capt");
+    bool isStd1 = datarefManager->getCached<bool>(ATR_BARO_STD_CAPT.c_str());
     float baro1 = datarefManager->getCached<float>(ATR_BARO_LEFT.c_str());
     data.efisLeft.baro = "";
     data.efisLeft.displayEnabled = true;
@@ -305,7 +295,7 @@ void DWSimATR72FCUEfisProfile::updateDisplayData(FCUDisplayData &data) {
         data.efisLeft.setBaro(baro1, false);
     }
 
-    bool isStd2 = datarefManager->getCached<bool>("DWSim/ATR_Series/afcs/baro_std_fo");
+    bool isStd2 = datarefManager->getCached<bool>(ATR_BARO_STD_FO.c_str());
     float baro2 = datarefManager->getCached<float>(ATR_BARO_RIGHT.c_str());
     data.efisRight.baro = "";
     data.efisRight.displayEnabled = true;
@@ -317,12 +307,10 @@ void DWSimATR72FCUEfisProfile::updateDisplayData(FCUDisplayData &data) {
 }
 
 void DWSimATR72FCUEfisProfile::buttonPressed(const FCUEfisButtonDef *button, XPLMCommandPhase phase) {
-    // XPLMDebugString((button->dataref + "\n").c_str());
     if (!button || button->dataref.empty() || phase == xplm_CommandContinue) {
         return;
     }
     auto datarefManager = Dataref::getInstance();
-    // Selettore passo altitudine: 100 ft / 1000 ft
     if (button->dataref == ATR_ALT_STEP_100 || button->dataref == ATR_ALT_STEP_1000) {
         if (phase == xplm_CommandBegin) {
             gAltStep1000 = (button->dataref == ATR_ALT_STEP_1000);
@@ -338,12 +326,7 @@ void DWSimATR72FCUEfisProfile::buttonPressed(const FCUEfisButtonDef *button, XPL
         return;
     }
 
-    if (phase == xplm_CommandBegin && (button->datarefType == FCUEfisDatarefType::BAROMETER_PILOT || button->datarefType == FCUEfisDatarefType::BAROMETER_FO)) {
-        bool isStd = datarefManager->getCached<bool>("DWSim/ATR_Series/afcs/baro_std_capt");
-        if (isStd) {
-            return;
-        }
-    } else if (phase == xplm_CommandBegin && button->datarefType == FCUEfisDatarefType::ADJUST_VALUE) {
+    if (phase == xplm_CommandBegin && button->datarefType == FCUEfisDatarefType::ADJUST_VALUE) {
         float current = datarefManager->get<float>(button->dataref.c_str());
         datarefManager->set<float>(button->dataref.c_str(), current + static_cast<float>(button->value));
     } else if (phase == xplm_CommandBegin && (button->datarefType == FCUEfisDatarefType::SET_VALUE || button->datarefType == FCUEfisDatarefType::TOGGLE_VALUE)) {
@@ -365,7 +348,6 @@ void DWSimATR72FCUEfisProfile::buttonPressed(const FCUEfisButtonDef *button, XPL
     } else if (phase == xplm_CommandBegin && button->datarefType == FCUEfisDatarefType::EXECUTE_CMD_ONCE) {
         std::string command = button->dataref;
         int repeat = 1;
-        // Rotazione HDG: con TRACK_TOGGLE true usa i comandi originali, altrimenti quelli alternativi
         bool trackMode = datarefManager->get<int>(ATR_TRACK_TOGGLE.c_str()) != 0;
         if (trackMode) {
             if (command == ATR_HDG_KNOB_LEFT) {
@@ -374,7 +356,6 @@ void DWSimATR72FCUEfisProfile::buttonPressed(const FCUEfisButtonDef *button, XPL
                 command = ATR_CRS_KNOB_RIGHT;
             }
         }
-         // Rotazione ALT: con passo 1000 ripete il comando 10 volte (1 scatto = 100 ft)
         if ((command == ATR_ALT_KNOB_LEFT || command == ATR_ALT_KNOB_RIGHT) && gAltStep1000) {
             repeat = 10;
         }

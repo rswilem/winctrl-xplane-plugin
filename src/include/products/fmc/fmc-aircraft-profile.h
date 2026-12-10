@@ -116,6 +116,9 @@ class FMCAircraftProfile {
         virtual void updatePage(std::vector<std::vector<char>> &page) = 0;
         virtual void buttonPressed(const FMCButtonDef *button, XPLMCommandPhase phase) = 0;
 
+        // Optional periodic refresh for pages containing locally calculated data.
+        virtual bool needsPeriodicDisplayRefresh() const { return false; }
+
         virtual bool shouldReadDatarefAsBytes(const std::string &dataref) const {
             return false;
         }

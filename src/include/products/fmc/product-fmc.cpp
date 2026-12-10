@@ -501,6 +501,14 @@ void ProductFMC::updatePage(bool forceUpdate) {
         profile->updatePage(page);
         lastUpdateCycle = XPLMGetCycleNumber();
         draw();
+    } else if (profile->needsPeriodicDisplayRefresh()) {
+        // Only transmit a periodic refresh if it changes the encoded page.
+        auto previousPage = page;
+        profile->updatePage(page);
+        lastUpdateCycle = XPLMGetCycleNumber();
+        if (page != previousPage) {
+            draw();
+        }
     }
 }
 

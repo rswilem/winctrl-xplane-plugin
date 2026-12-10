@@ -22,9 +22,8 @@ static const std::string ATR_VS_SEL = "DWSim/ATR_Series/afcs/vs_target_fpm";
 static const std::string ATR_BARO_LEFT = "sim/cockpit/misc/barometer_setting";
 static const std::string ATR_BARO_RIGHT = "sim/cockpit/misc/barometer_setting2";
 static const std::string ATR_BARO_STD_CAPT = "DWSim/ATR_Series/afcs/baro_std_capt";
-static const std::string ATR_TRACK_TOGGLE = "winctrl/TRACK_TOGGLE";
-// static const std::string ATR_TRACK_TOGGLE = "TRACK_TOGGLE";
-
+static const std::string ATR_TRACK_TOGGLE = "winctrl/TRACK_TOGGLE"; //"sim/autopilot/trkfpa" non so se sia usabile in DWSim, quindi creo un mio dataref per il toggle Track/HDG
+//static const std::string ATR_TRACK_TOGGLE = "sim/autopilot/trkfpa";
 static const std::string ATR_HDG_KNOB_LEFT  = "DWSim/ATR_Series/commands/front/afcs/headingKnob/rotateLeft";
 static const std::string ATR_HDG_KNOB_RIGHT = "DWSim/ATR_Series/commands/front/afcs/headingKnob/rotateRight";
 static const std::string ATR_ALT_KNOB_LEFT  = "DWSim/ATR_Series/commands/front/afcs/altSel/rotateLeft";
@@ -32,8 +31,8 @@ static const std::string ATR_ALT_KNOB_RIGHT = "DWSim/ATR_Series/commands/front/a
 
 static const std::string ATR_CRS_KNOB_LEFT  = "DWSim/ATR_Series/commands/front/afcs/courseKnobLeft/rotateLeft";
 static const std::string ATR_CRS_KNOB_RIGHT = "DWSim/ATR_Series/commands/front/afcs/courseKnobLeft/rotateRight";
-static const std::string ATR_ALT_STEP_100   = "WINCTRL_ALT_STEP_100";    // segnaposto, non e' un dataref
-static const std::string ATR_ALT_STEP_1000  = "WINCTRL_ALT_STEP_1000";   // segnaposto, non e' un dataref
+static const std::string ATR_ALT_STEP_100   = "WINCTRL_ALT_STEP_100";
+static const std::string ATR_ALT_STEP_1000  = "WINCTRL_ALT_STEP_1000";
 
 static bool gAltStep1000 = false;   // false = 100 ft, true = 1000 ft
 static bool trackMode = false;
@@ -46,18 +45,14 @@ static int readTrackMode(void * /*refcon*/) {
 
 static void writeTrackMode(void * /*refcon*/, int value) {
     trackMode = (value != 0);
-
 }
-//DWSim/ATR_Series/commands/efcpl/mfd/perf_toggle
-//DWSim/ATR_Series/commands/efcpl/mfd/map_toggle
-//DWSim/ATR_Series/commands/efcpl/mfd/perf_toggle
+
 // Converte una luminosita' da 0..1 (anche 0.2, 0.3, ...) in un valore LED 0..255.
 // Valori fuori scala vengono limitati; valori non numerici diventano 0.
 static uint8_t brightnessToLed(float level) {
     if (!std::isfinite(level)) {
         return 0;
     }
-
     float clamped = std::clamp(level, 0.0f, 1.0f);
     long scaled = std::lround(clamped * 255.0f);
     return static_cast<uint8_t>(std::clamp(scaled, 0L, 255L));
@@ -215,40 +210,6 @@ const std::unordered_map<uint16_t, FCUEfisButtonDef> &DWSimATR72FCUEfisProfile::
         {40, {"L_STD PULL", "DWSim/ATR_Series/commands/front/icp/left/baroSetRotationKnob/push"}},
         {41, {"L_BARO DEC", "DWSim/ATR_Series/commands/front/icp/left/baroSetRotationKnob/rotateLeft"}},
         {42, {"L_BARO INC", "DWSim/ATR_Series/commands/front/icp/left/baroSetRotationKnob/rotateRight"}},
-        // {43, {"L_inHg", "", FCUEfisDatarefType::SET_VALUE, 0.0}},
-        // {44, {"L_hPa", "", FCUEfisDatarefType::SET_VALUE, 1.0}},
-        // DWSim/ATR_Series/commands/front/icp/left/innerRotationKnob/rotateLeft
-        // DWSim/ATR_Series/commands/front/icp/left/innerRotationKnob/rotateRight
-
-
-        // {45, {"L_MODE LS", "", FCUEfisDatarefType::EXECUTE_CMD_ONCE}},
-        // {46, {"L_MODE VOR", "", FCUEfisDatarefType::EXECUTE_CMD_ONCE}},
-        // {47, {"L_MODE NAV", "", FCUEfisDatarefType::EXECUTE_CMD_ONCE}},
-        // {48, {"L_MODE ARC", "", FCUEfisDatarefType::EXECUTE_CMD_ONCE}},
-        // {49, {"L_MODE PLAN", "AirbusFBW/NDmodeCapt", FCUEfisDatarefType::SET_VALUE, 4.0}},
-
-        //sim/cockpit2/EFIS/map_range_nm 4,10,20,40,80,160
-        //sim/cockpit/switches/EFIS_map_range_selector
-        //sim/cockpit2/EFIS/map_range 1,2,3,4,5,6 
-        //DWSim/ATR_Series/commands/efcpl/nav/minus_toggle
-        //DWSim/ATR_Series/commands/efcpl/nav/plus_toggle
-        //DWSim/ATR_Series/audio/radio/dme/key
-        //DWSim/ATR_Series/datarefs/efcpl/nav/minus
-        //DWSim/ATR_Series/commands/front/afcs/vilsKnobLeft/rotateLeft
-        //DWSim/ATR_Series/commands/front/afcs/vilsKnobLeft/rotateRight
-
-        // {50, {"L_RANGE 10", "sim/cockpit2/EFIS/map_range", FCUEfisDatarefType::SET_VALUE, 1.0}},
-        // {51, {"L_RANGE 20", "sim/cockpit2/EFIS/map_range", FCUEfisDatarefType::SET_VALUE, 2.0}},
-        // {52, {"L_RANGE 40", "sim/cockpit2/EFIS/map_range", FCUEfisDatarefType::SET_VALUE, 3.0}},
-        // {53, {"L_RANGE 80", "sim/cockpit2/EFIS/map_range", FCUEfisDatarefType::SET_VALUE, 4.0}},
-        // {54, {"L_RANGE 160", "sim/cockpit2/EFIS/map_range", FCUEfisDatarefType::SET_VALUE, 5.0}},
-        // {55, {"L_RANGE 320", "sim/cockpit2/EFIS/map_range", FCUEfisDatarefType::SET_VALUE, 6.0}},
-        // {56, {"L_1 ADF", "sim/cockpit2/EFIS/EFIS_1_selection_pilot", FCUEfisDatarefType::SET_VALUE, 0.0}},
-        // {57, {"L_1 OFF", "sim/cockpit2/EFIS/EFIS_1_selection_pilot", FCUEfisDatarefType::SET_VALUE, 1.0}},
-        // {58, {"L_1 VOR", "sim/cockpit2/EFIS/EFIS_1_selection_pilot", FCUEfisDatarefType::SET_VALUE, 2.0}},
-        // {59, {"L_2 ADF", "sim/cockpit2/EFIS/EFIS_2_selection_pilot", FCUEfisDatarefType::SET_VALUE, 0.0}},
-        // {60, {"L_2 OFF", "sim/cockpit2/EFIS/EFIS_2_selection_pilot", FCUEfisDatarefType::SET_VALUE, 1.0}},
-        // {61, {"L_2 VOR", "sim/cockpit2/EFIS/EFIS_2_selection_pilot", FCUEfisDatarefType::SET_VALUE, 2.0}},
 
         // EFIS Right — Baro
         {71, {"R_STD PUSH", "DWSim/ATR_Series/commands/front/icp/right/baroSetRotationKnob/push"}},
@@ -278,7 +239,6 @@ void DWSimATR72FCUEfisProfile::updateDisplayData(FCUDisplayData &data) {
 
     // HDG/TRK mode
     data.headingTrk = datarefManager->getCached<bool>(ATR_TRACK_TOGGLE.c_str());
-    // data.headingTrk = trackMode;
     data.headingHdg = !data.headingTrk;
 
     // Heading
@@ -307,8 +267,8 @@ void DWSimATR72FCUEfisProfile::updateDisplayData(FCUDisplayData &data) {
     data.altIndication = true;
     data.lvlChange = false;
 
-    bool vsDashed = datarefManager->getCached<std::string>("DWSim/ATR_Series/afcs/fma_vert_active") != "VS";
     // Vertical Speed
+    bool vsDashed = datarefManager->getCached<std::string>("DWSim/ATR_Series/afcs/fma_vert_active") != "VS";
     float vs = datarefManager->getCached<float>(ATR_VS_SEL.c_str());
     {
         if (vsDashed) {
@@ -357,15 +317,11 @@ void DWSimATR72FCUEfisProfile::updateDisplayData(FCUDisplayData &data) {
 }
 
 void DWSimATR72FCUEfisProfile::buttonPressed(const FCUEfisButtonDef *button, XPLMCommandPhase phase) {
-    
     // XPLMDebugString((button->dataref + "\n").c_str());
-    
     if (!button || button->dataref.empty() || phase == xplm_CommandContinue) {
         return;
     }
-
     auto datarefManager = Dataref::getInstance();
-    
     // Selettore passo altitudine: 100 ft / 1000 ft
     if (button->dataref == ATR_ALT_STEP_100 || button->dataref == ATR_ALT_STEP_1000) {
         if (phase == xplm_CommandBegin) {

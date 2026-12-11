@@ -112,6 +112,9 @@ bool ProductAGP::connect() {
                      setAllLedsEnabled(false);
                  });
              }},
+            backlight.menuItem([this]() {
+                setLedBrightness(AGPLed::BACKLIGHT, backlight.requested(0));
+            }),
             {.name = "Terrain on ND", .content = std::vector<MenuItem>{
                                           {.name = "ND1 (Captain)", .checked = terrainPreference == "captain", .content = [this](int itemId) {
                                                AppState::getInstance()->writePreference("AGPTerrainND", "captain");
@@ -138,6 +141,7 @@ bool ProductAGP::connect() {
 }
 
 void ProductAGP::blackout() {
+    backlight.release();
     setLedBrightness(AGPLed::BACKLIGHT, 0);
     setLedBrightness(AGPLed::LCD_BRIGHTNESS, 0);
     setLedBrightness(AGPLed::OVERALL_LEDS_BRIGHTNESS, 0);
@@ -172,6 +176,10 @@ void ProductAGP::setAllLedsEnabled(bool enable) {
 }
 
 void ProductAGP::setLedBrightness(AGPLed led, uint8_t brightness) {
+    if (led == AGPLed::BACKLIGHT) {
+        brightness = backlight.resolve(0, brightness);
+    }
+
     writeData({0x02, ProductAGP::IdentifierByte, 0xBB, 0x00, 0x00, 0x03, 0x49, static_cast<uint8_t>(led), brightness, 0x00, 0x00, 0x00, 0x00, 0x00});
 }
 

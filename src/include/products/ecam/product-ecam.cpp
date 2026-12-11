@@ -78,12 +78,16 @@ bool ProductECAM::connect() {
                      setAllLedsEnabled(false);
                  });
              }},
+            backlight.menuItem([this]() {
+                setLedBrightness(ECAMLed::BACKLIGHT, backlight.requested(0));
+            }),
         });
 
     return true;
 }
 
 void ProductECAM::blackout() {
+    backlight.release();
     setLedBrightness(ECAMLed::BACKLIGHT, 0);
     setLedBrightness(ECAMLed::EMER_CANC_BRIGHTNESS, 0);
     setLedBrightness(ECAMLed::OVERALL_LEDS_BRIGHTNESS, 0);
@@ -102,6 +106,10 @@ void ProductECAM::setAllLedsEnabled(bool enable) {
 }
 
 void ProductECAM::setLedBrightness(ECAMLed led, uint8_t brightness) {
+    if (led == ECAMLed::BACKLIGHT) {
+        brightness = backlight.resolve(0, brightness);
+    }
+
     writeData({0x02, ProductECAM::IdentifierByte, 0xBB, 0x00, 0x00, 0x03, 0x49, static_cast<uint8_t>(led), brightness, 0x00, 0x00, 0x00, 0x00, 0x00});
 }
 

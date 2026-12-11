@@ -2,6 +2,7 @@
 #define PRODUCT_PDC_H
 
 #include "pdc-aircraft-profile.h"
+#include "backlight-override.h"
 #include "usbdevice.h"
 
 #include <set>
@@ -14,6 +15,7 @@ class ProductPDC : public USBDevice {
     private:
         PDCAircraftProfile *profile = nullptr;
         int menuItemId = -1;
+        BacklightOverride backlight{productId};
         uint64_t lastButtonStateLo = 0;
         uint32_t lastButtonStateHi = 0;
         std::set<int> pressedButtonIndices;

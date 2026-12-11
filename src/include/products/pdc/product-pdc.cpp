@@ -222,6 +222,9 @@ bool ProductPDC::connect() {
                      });
                  });
              }},
+            backlight.menuItem([this]() {
+                setLedBrightness(PDCLed::BACKLIGHT, backlight.requested(0));
+            }),
             {.name = "Variant", .content = std::vector<MenuItem>{
                                     {.name = "Captain", .checked = isCaptainSide(), .content = [this](int menuId) {
                                          setDeviceVariant(isHardware3N() ? PDCDeviceVariant::VARIANT_3N_CAPTAIN : PDCDeviceVariant::VARIANT_3M_CAPTAIN);
@@ -240,10 +243,15 @@ bool ProductPDC::connect() {
 }
 
 void ProductPDC::blackout() {
+    backlight.release();
     setLedBrightness(PDCLed::BACKLIGHT, 0);
 }
 
 void ProductPDC::setLedBrightness(PDCLed led, uint8_t brightness) {
+    if (led == PDCLed::BACKLIGHT) {
+        brightness = backlight.resolve(0, brightness);
+    }
+
     writeData({0x02, identifierByte, 0xBB, 0x00, 0x00, 0x03, 0x49, static_cast<uint8_t>(led), brightness, 0x00, 0x00, 0x00, 0x00, 0x00});
 }
 

@@ -2,6 +2,7 @@
 #define PRODUCT_RMP_H
 
 #include "rmp-aircraft-profile.h"
+#include "backlight-override.h"
 #include "usbdevice.h"
 
 #include <set>
@@ -41,6 +42,7 @@ class ProductRMP : public USBDevice {
     private:
         RMPAircraftProfile *profile = nullptr;
         int menuItemId = -1;
+        BacklightOverride backlight{productId};
         int displayUpdateFrameCounter = 0;
         uint64_t lastButtonStateLo = 0;
         uint32_t lastButtonStateHi = 0;

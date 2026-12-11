@@ -164,6 +164,9 @@ bool ProductPAP3MCP::connect() {
                          setAllLedsEnabled(false);
                      });
                  }},
+                backlight.menuItem([this]() {
+                    setLedBrightness(PAP3MCPLed::BACKLIGHT, backlight.requested(0));
+                }),
                 {.name = "A/T ARM switch", .content = std::vector<MenuItem>{
                                                {.name = "Magnetic", .checked = atSwitchSetting != "standard", .content = [this](int itemId) {
                                                     AppState::getInstance()->writePreference("PAP3ATSwitchType", "magnetic");
@@ -191,6 +194,7 @@ bool ProductPAP3MCP::connect() {
 }
 
 void ProductPAP3MCP::blackout() {
+    backlight.release();
     // Turn off all LEDs
     setLedBrightness(PAP3MCPLed::BACKLIGHT, 0);
     setLedBrightness(PAP3MCPLed::LCD_BACKLIGHT, 0);
@@ -639,6 +643,10 @@ void ProductPAP3MCP::setAllLedsEnabled(bool enable) {
 }
 
 void ProductPAP3MCP::setLedBrightness(PAP3MCPLed led, uint8_t brightness) {
+    if (led == PAP3MCPLed::BACKLIGHT) {
+        brightness = backlight.resolve(0, brightness);
+    }
+
     int ledValue = static_cast<int>(led);
 
     // 14-byte command structure for both dimming and LED control:

@@ -2,6 +2,7 @@
 #define PRODUCT_PAP3MCP_H
 
 #include "pap3-mcp-aircraft-profile.h"
+#include "backlight-override.h"
 #include "usbdevice.h"
 
 #include <array>
@@ -21,6 +22,7 @@ class ProductPAP3MCP : public USBDevice {
         uint8_t packetNumber = 1;
         PAP3MCPAircraftProfile *profile = nullptr;
         int menuItemId = -1;
+        BacklightOverride backlight{productId};
         PAP3MCPDisplayData displayData;
         int lastUpdateCycle = 0;
         int displayUpdateFrameCounter = 0;

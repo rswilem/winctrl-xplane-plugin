@@ -2,6 +2,7 @@
 #define PRODUCT_FCUEFIS_H
 
 #include "fcu-efis-aircraft-profile.h"
+#include "backlight-override.h"
 #include "usbdevice.h"
 
 #include <map>
@@ -12,6 +13,7 @@ class ProductFCUEfis : public USBDevice {
         uint8_t packetNumber = 1;
         FCUEfisAircraftProfile *profile = nullptr;
         int menuItemId = -1;
+        BacklightOverride backlight{productId};
         FCUDisplayData displayData;
         int lastUpdateCycle = 0;
         int displayUpdateFrameCounter = 0;

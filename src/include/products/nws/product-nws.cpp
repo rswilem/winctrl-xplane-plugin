@@ -67,16 +67,24 @@ bool ProductNWS::connect() {
                      setLedBrightness(NWSLed::BACKLIGHT, 0);
                  });
              }},
+            backlight.menuItem([this]() {
+                setLedBrightness(NWSLed::BACKLIGHT, backlight.requested(0));
+            }),
         });
 
     return true;
 }
 
 void ProductNWS::blackout() {
+    backlight.release();
     setLedBrightness(NWSLed::BACKLIGHT, 0);
 }
 
 void ProductNWS::setLedBrightness(NWSLed led, uint8_t brightness) {
+    if (led == NWSLed::BACKLIGHT) {
+        brightness = backlight.resolve(0, brightness);
+    }
+
     int ledInt = static_cast<int>(led);
     auto it = lastLedBrightness.find(ledInt);
     if (it != lastLedBrightness.end() && it->second == brightness) {

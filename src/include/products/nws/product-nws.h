@@ -2,6 +2,7 @@
 #define PRODUCT_NWS_H
 
 #include "nws-aircraft-profile.h"
+#include "backlight-override.h"
 #include "usbdevice.h"
 
 #include <cstdint>
@@ -16,6 +17,7 @@ class ProductNWS : public USBDevice {
     private:
         NWSAircraftProfile *profile = nullptr;
         int menuItemId = -1;
+        BacklightOverride backlight{productId};
         std::unordered_map<int, uint8_t> lastLedBrightness;
 
         void setProfileForCurrentAircraft();

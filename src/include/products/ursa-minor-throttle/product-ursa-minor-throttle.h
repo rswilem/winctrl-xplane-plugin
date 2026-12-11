@@ -2,6 +2,7 @@
 #define PRODUCT_URSA_MINOR_THROTTLE_H
 
 #include "ursa-minor-throttle-aircraft-profile.h"
+#include "backlight-override.h"
 #include "usbdevice.h"
 
 #include <set>
@@ -22,6 +23,7 @@ class ProductUrsaMinorThrottle : public USBDevice {
     private:
         UrsaMinorThrottleAircraftProfile *profile = nullptr;
         int menuItemId = -1;
+        BacklightOverride backlight{productId};
         uint64_t lastButtonStateLo = 0;
         uint32_t lastButtonStateHi = 0;
         std::set<int> pressedButtonIndices;

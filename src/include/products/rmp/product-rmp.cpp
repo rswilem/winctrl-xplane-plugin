@@ -164,6 +164,9 @@ bool ProductRMP::connect() {
                      setAllLedsEnabled(false);
                  });
              }},
+            backlight.menuItem([this]() {
+                setLedBrightness(RMPLed::BACKLIGHT, backlight.requested(0));
+            }),
             {.name = "Variant", .content = std::vector<MenuItem>{
                                     {.name = "RMP1 (Captain)", .checked = deviceVariant == RMPDeviceVariant::VARIANT_CAPTAIN, .content = [this](int menuId) {
                                          setDeviceVariant(RMPDeviceVariant::VARIANT_CAPTAIN);
@@ -187,6 +190,7 @@ bool ProductRMP::connect() {
 }
 
 void ProductRMP::blackout() {
+    backlight.release();
     setLedBrightness(RMPLed::BACKLIGHT, 0);
     setLedBrightness(RMPLed::LCD_BRIGHTNESS, 0);
     setLedBrightness(RMPLed::OVERALL_LEDS_BRIGHTNESS, 0);
@@ -273,6 +277,10 @@ void ProductRMP::setAllLedsEnabled(bool enable) {
 }
 
 void ProductRMP::setLedBrightness(RMPLed led, uint8_t brightness) {
+    if (led == RMPLed::BACKLIGHT) {
+        brightness = backlight.resolve(0, brightness);
+    }
+
     int ledInt = static_cast<int>(led);
     auto it = lastLedBrightness.find(ledInt);
     if (it != lastLedBrightness.end() && it->second == brightness) {

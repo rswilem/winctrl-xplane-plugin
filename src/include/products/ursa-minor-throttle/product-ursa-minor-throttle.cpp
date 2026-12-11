@@ -109,6 +109,9 @@ bool ProductUrsaMinorThrottle::connect() {
                      setAllLedsEnabled(false);
                  });
              }},
+            backlight.menuItem([this]() {
+                setLedBrightness(UrsaMinorThrottleLed::BACKLIGHT, backlight.requested(0));
+            }),
             {.name = "Vibration", .content = std::vector<MenuItem>{
 
                                       {.name = "Disabled", .checked = vibrationPreference == "disabled", .content = [this](int itemId) {
@@ -136,6 +139,7 @@ bool ProductUrsaMinorThrottle::connect() {
 }
 
 void ProductUrsaMinorThrottle::blackout() {
+    backlight.release();
     setLedBrightness(UrsaMinorThrottleLed::BACKLIGHT, 0);
     setLedBrightness(UrsaMinorThrottleLed::OVERALL_LEDS_AND_LCD_BRIGHTNESS, 0);
 
@@ -196,6 +200,10 @@ void ProductUrsaMinorThrottle::setAllLedsEnabled(bool enable) {
 }
 
 void ProductUrsaMinorThrottle::setLedBrightness(UrsaMinorThrottleLed led, uint8_t brightness) {
+    if (led == UrsaMinorThrottleLed::BACKLIGHT) {
+        brightness = backlight.resolve(0, brightness);
+    }
+
     writeData({0x02, ProductUrsaMinorThrottle::ThrottleIdentifierByte, 0xB9, 0x00, 0x00, 0x03, 0x49, static_cast<uint8_t>(led), brightness, 0x00, 0x00, 0x00, 0x00, 0x00});
 
     if (led < UrsaMinorThrottleLed::_START) {

@@ -282,6 +282,9 @@ bool ProductFMC::connect() {
                      setAllLedsEnabled(false);
                  });
              }},
+            backlight.menuItem([this]() {
+                setLedBrightness(FMCLed::BACKLIGHT, backlight.requested(0));
+            }),
         };
 
         // For now, disable side switching on the PFP since it seems to cause
@@ -316,6 +319,7 @@ bool ProductFMC::connect() {
 }
 
 void ProductFMC::blackout() {
+    backlight.release();
     setLedBrightness(FMCLed::BACKLIGHT, 0);
     setLedBrightness(FMCLed::SCREEN_BACKLIGHT, 0);
     setAllLedsEnabled(false);
@@ -1063,6 +1067,10 @@ void ProductFMC::setLedBrightness(FMCLed led, uint8_t brightness) {
     } else if (led > FMCLed::OVERALL_LEDS_BRIGHTNESS && hardwareType != FMCHardwareType::HARDWARE_MCDU && led >= FMCLed::_MCDU_START && led <= FMCLed::_MCDU_END) {
         // Tried setting a MCDU led on PFP hardware, ignore.
         return;
+    }
+
+    if (led == FMCLed::BACKLIGHT) {
+        brightness = backlight.resolve(0, brightness);
     }
 
     auto it = lastLedBrightness.find(led);

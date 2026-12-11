@@ -239,6 +239,8 @@
 		F6C2086A2FC9702A006973EE /* rotatemd11-fcu-efis-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = F6C208692FC9702A006973EE /* rotatemd11-fcu-efis-profile.cpp */; };
 		F6C2086B2FC9702A006973EE /* rotatemd11-fcu-efis-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = F6C208692FC9702A006973EE /* rotatemd11-fcu-efis-profile.cpp */; };
 		F6C248462EBE498500617E89 /* plugins-menu.cpp in Sources */ = {isa = PBXBuildFile; fileRef = F6C248452EBE498500617E89 /* plugins-menu.cpp */; };
+		A5B7AC84C84800642E843767 /* backlight-override.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5FA66A23D5346BAFDB691F0F /* backlight-override.cpp */; };
+		8C3A33EB7D5D103E6EF19977 /* backlight-override.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5FA66A23D5346BAFDB691F0F /* backlight-override.cpp */; };
 		F6C248472EBE498500617E89 /* plugins-menu.cpp in Sources */ = {isa = PBXBuildFile; fileRef = F6C248452EBE498500617E89 /* plugins-menu.cpp */; };
 		F6C345512E18797400D7C987 /* dataref.cpp in Sources */ = {isa = PBXBuildFile; fileRef = F6AF9EBC2D06F84900530297 /* dataref.cpp */; };
 		F6C3455F2E187AB700D7C987 /* xplane-sdk-mock.cpp in Sources */ = {isa = PBXBuildFile; fileRef = F6C3455E2E187AAF00D7C987 /* xplane-sdk-mock.cpp */; };
@@ -601,6 +603,8 @@
 		F6C208692FC9702A006973EE /* rotatemd11-fcu-efis-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "rotatemd11-fcu-efis-profile.cpp"; sourceTree = "<group>"; };
 		F6C248442EBE498500617E89 /* plugins-menu.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "plugins-menu.h"; sourceTree = "<group>"; };
 		F6C248452EBE498500617E89 /* plugins-menu.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "plugins-menu.cpp"; sourceTree = "<group>"; };
+		0D3F8932C95E8F09BF856266 /* backlight-override.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "backlight-override.h"; sourceTree = "<group>"; };
+		5FA66A23D5346BAFDB691F0F /* backlight-override.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "backlight-override.cpp"; sourceTree = "<group>"; };
 		F6C3455E2E187AAF00D7C987 /* xplane-sdk-mock.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "xplane-sdk-mock.cpp"; sourceTree = "<group>"; };
 		F6C69C0C2EC0DAE300BFDA65 /* laminar-737-fcu-efis-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "laminar-737-fcu-efis-profile.h"; sourceTree = "<group>"; };
 		F6C69C0D2EC0DAE300BFDA65 /* laminar-737-fcu-efis-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "laminar-737-fcu-efis-profile.cpp"; sourceTree = "<group>"; };
@@ -1057,6 +1061,8 @@
 				F6AF9EBC2D06F84900530297 /* dataref.cpp */,
 				F6C248442EBE498500617E89 /* plugins-menu.h */,
 				F6C248452EBE498500617E89 /* plugins-menu.cpp */,
+				0D3F8932C95E8F09BF856266 /* backlight-override.h */,
+				5FA66A23D5346BAFDB691F0F /* backlight-override.cpp */,
 				F6A77E772ED3620600061D03 /* segment-display.h */,
 				F6A77E782ED3620600061D03 /* segment-display.cpp */,
 				F65361742FA244A90039C2C9 /* power-scheme.h */,
@@ -1523,6 +1529,7 @@
 				F672B71D3017AA4500A7D1BC /* fjs732-fmc-profile.cpp in Sources */,
 				F672B71E3017AA4500A7D1BC /* c525-fmc-profile.cpp in Sources */,
 				F6C248462EBE498500617E89 /* plugins-menu.cpp in Sources */,
+				A5B7AC84C84800642E843767 /* backlight-override.cpp in Sources */,
 				F60D39C52FD0D3C800C792EB /* fps748-pdc-profile.cpp in Sources */,
 				F6A77E722ED3514600061D03 /* toliss-agp-profile.cpp in Sources */,
 				AF9A28D22FB71A19004849B1 /* pa28-agp-profile.cpp in Sources */,
@@ -1794,6 +1801,7 @@
 				F662AA0E304C333C00FAC102 /* ffsharedvalues.cpp in Sources */,
 				F603CF972FCEC8F9005DF928 /* product-joystick.cpp in Sources */,
 				F6C248472EBE498500617E89 /* plugins-menu.cpp in Sources */,
+				8C3A33EB7D5D103E6EF19977 /* backlight-override.cpp in Sources */,
 				F6ADBA022FA72A0A00DCA201 /* laminar-citx-fmc-profile.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

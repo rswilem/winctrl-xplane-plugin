@@ -3,6 +3,7 @@
 
 #include "fmc-aircraft-profile.h"
 #include "font.h"
+#include "backlight-override.h"
 #include "usbdevice.h"
 
 #include <chrono>
@@ -25,6 +26,7 @@ class ProductFMC : public USBDevice {
         // values must not become USB packets.
         std::map<uint8_t, uint8_t> lastLedBrightness;
         int menuItemId = -1;
+        BacklightOverride backlight{productId};
         int fontsMenuItemId = -1;
         FontVariant preferredFontVariant = FontVariant::Default;
 

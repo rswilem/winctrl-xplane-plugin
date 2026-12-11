@@ -200,6 +200,11 @@ bool ProductFCUEfis::connect() {
                          setAllLedsEnabled(false);
                      });
                  }},
+                backlight.menuItem([this]() {
+                    for (FCUEfisLed led : {FCUEfisLed::BACKLIGHT, FCUEfisLed::EFISL_BACKLIGHT, FCUEfisLed::EFISR_BACKLIGHT}) {
+                        setLedBrightness(led, backlight.requested(static_cast<int>(led)));
+                    }
+                }),
             });
 
         return true;
@@ -209,6 +214,7 @@ bool ProductFCUEfis::connect() {
 }
 
 void ProductFCUEfis::blackout() {
+    backlight.release();
     setLedBrightness(FCUEfisLed::BACKLIGHT, 0);
     setLedBrightness(FCUEfisLed::SCREEN_BACKLIGHT, 0);
     setLedBrightness(FCUEfisLed::OVERALL_GREEN, 0);
@@ -563,6 +569,10 @@ void ProductFCUEfis::setLedBrightness(FCUEfisLed led, uint8_t brightness) {
     std::vector<uint8_t> data;
 
     int ledValue = static_cast<int>(led);
+
+    if (led == FCUEfisLed::BACKLIGHT || led == FCUEfisLed::EFISL_BACKLIGHT || led == FCUEfisLed::EFISR_BACKLIGHT) {
+        brightness = backlight.resolve(ledValue, brightness);
+    }
 
     // Profiles that mirror a live value re-assert every lamp each frame, which
     // would put dozens of identical packets a frame ahead of the display writes.

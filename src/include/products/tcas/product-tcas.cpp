@@ -104,12 +104,16 @@ bool ProductTCAS::connect() {
                      setAllLedsEnabled(false);
                  });
              }},
+            backlight.menuItem([this]() {
+                setLedBrightness(TCASLed::BACKLIGHT, backlight.requested(0));
+            }),
         });
 
     return true;
 }
 
 void ProductTCAS::blackout() {
+    backlight.release();
     setLedBrightness(TCASLed::BACKLIGHT, 0);
     setLedBrightness(TCASLed::LCD_BRIGHTNESS, 0);
     setLedBrightness(TCASLed::OVERALL_LEDS_BRIGHTNESS, 0);
@@ -165,6 +169,10 @@ void ProductTCAS::setAllLedsEnabled(bool enable) {
 }
 
 void ProductTCAS::setLedBrightness(TCASLed led, uint8_t brightness) {
+    if (led == TCASLed::BACKLIGHT) {
+        brightness = backlight.resolve(0, brightness);
+    }
+
     writeData({0x02, ProductTCAS::IdentifierByte, 0xBB, 0x00, 0x00, 0x03, 0x49, static_cast<uint8_t>(led), brightness, 0x00, 0x00, 0x00, 0x00, 0x00});
 }
 

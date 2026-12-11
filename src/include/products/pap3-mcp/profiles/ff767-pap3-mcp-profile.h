@@ -8,6 +8,8 @@
 
 class FF767PAP3MCPProfile : public PAP3MCPAircraftProfile {
     private:
+        std::string lastLoggedSettings;
+
         void syncSwitch(bool simOn, bool hwOn, const char *toggleCmd);
         bool isTestMode();
 

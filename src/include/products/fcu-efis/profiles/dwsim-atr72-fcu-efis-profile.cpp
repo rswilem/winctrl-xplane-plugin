@@ -334,13 +334,14 @@ void DWSimATR72FCUEfisProfile::buttonPressed(const FCUEfisButtonDef *button, XPL
         if (wantsToggle) {
             int currentValue = datarefManager->get<int>(button->dataref.c_str());
             int newValue = currentValue ? 0 : 1;
-            datarefManager->set<int>(button->dataref.c_str(), newValue);
             if (button->dataref == "DWSim/ATR_Series/datarefs/front/afcs/vilsKnobLeft/rotation") {
                 if (newValue == 1) {
                     datarefManager->executeCommand("DWSim/ATR_Series/commands/front/afcs/vilsKnobLeft/rotateRight");
                 } else {
                     datarefManager->executeCommand("DWSim/ATR_Series/commands/front/afcs/vilsKnobLeft/rotateLeft");
                 }
+            } else {
+                datarefManager->set<int>(button->dataref.c_str(), newValue);
             }
         } else {
             datarefManager->set<float>(button->dataref.c_str(), button->value);

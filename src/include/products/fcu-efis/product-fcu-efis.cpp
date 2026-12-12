@@ -5,6 +5,7 @@
 #include "dataref.h"
 #include "plugins-menu.h"
 #include "profiles/a220-fcu-efis-profile.h"
+#include "profiles/aerobask-falcon8x-fcu-efis-profile.h"
 #include "profiles/b58-fcu-efis-profile.h"
 #include "profiles/c172-afl-fcu-efis-profile.h"
 #include "profiles/c172-laminar-fcu-efis-profile.h"
@@ -145,6 +146,9 @@ void ProductFCUEfis::setProfileForCurrentAircraft() {
         profileReady = true;
     } else if (A220FCUEfisProfile::IsEligible()) {
         profile = new A220FCUEfisProfile(this);
+        profileReady = true;
+    } else if (AerobaskFalcon8XFCUEfisProfile::IsEligible()) {
+        profile = new AerobaskFalcon8XFCUEfisProfile(this);
         profileReady = true;
     } else {
         profile = nullptr;

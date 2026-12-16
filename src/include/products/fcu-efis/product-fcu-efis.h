@@ -5,6 +5,8 @@
 #include "backlight-override.h"
 #include "usbdevice.h"
 
+#include <array>
+#include <deque>
 #include <map>
 #include <set>
 
@@ -24,7 +26,20 @@ class ProductFCUEfis : public USBDevice {
         uint64_t lastButtonStateLo = 0;
         uint32_t lastButtonStateHi = 0;
 
+        static constexpr int EncoderCount = 6;
+        std::array<uint16_t, EncoderCount> lastEncoderCounts{};
+        std::array<bool, EncoderCount> encoderCountsVerified{};
+        std::array<int, EncoderCount> unverifiedCountBalance{};
+        std::array<int, EncoderCount> unverifiedPulseCount{};
+        std::array<int, EncoderCount> encoderQuietReports{};
+        std::array<std::deque<uint16_t>, EncoderCount> pendingEncoderClicks;
+        bool encoderCountsValid = false;
+
         void setProfileForCurrentAircraft();
+        void processEncoderCounts(const uint8_t *report, int reportLength, uint64_t buttonsLo, uint32_t buttonsHi);
+        void releasePendingEncoderClicks();
+        void clearPendingEncoderClicks();
+        bool isCountedEncoderButton(uint16_t hardwareButtonIndex) const;
 
     public:
         ProductFCUEfis(HIDDeviceHandle hidDevice, uint16_t vendorId, uint16_t productId, std::string vendorName, std::string productName);

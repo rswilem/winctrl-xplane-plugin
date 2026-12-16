@@ -34,6 +34,7 @@
 #include "segment-display.h"
 
 #include <algorithm>
+#include <cstdlib>
 #include <cstring>
 #include <iomanip>
 #include <sstream>
@@ -162,6 +163,8 @@ const char *ProductFCUEfis::activeProfileName() const {
 
 bool ProductFCUEfis::connect() {
     if (USBDevice::connect()) {
+        encoderCountsValid = false;
+        clearPendingEncoderClicks();
         initializeDisplays();
 
         // Set initial LED brightness
@@ -244,6 +247,7 @@ void ProductFCUEfis::update() {
     }
 
     USBDevice::update();
+    releasePendingEncoderClicks();
 
     if (++displayUpdateFrameCounter >= getDisplayUpdateFrameInterval()) {
         displayUpdateFrameCounter = 0;
@@ -605,8 +609,127 @@ void ProductFCUEfis::forceStateSync() {
     USBDevice::forceStateSync();
 }
 
+namespace {
+    struct CountedEncoder {
+            int countOffset;
+            uint16_t decreaseButton;
+            uint16_t increaseButton;
+    };
+
+    constexpr CountedEncoder countedEncoders[] = {
+        {29, 9, 10},
+        {31, 13, 14},
+        {33, 17, 18},
+        {35, 21, 22},
+        {37, 41, 42},
+        {39, 73, 74},
+    };
+
+    constexpr int maxEncoderStepsPerReport = 50;
+    constexpr size_t maxPendingEncoderClicks = 1000;
+    constexpr int encoderVerificationQuietReports = 20;
+    constexpr int encoderVerificationPulses = 3;
+
+    bool buttonBit(uint64_t buttonsLo, uint32_t buttonsHi, uint16_t hardwareButtonIndex) {
+        return hardwareButtonIndex < 64 ? (buttonsLo >> hardwareButtonIndex) & 1 : (buttonsHi >> (hardwareButtonIndex - 64)) & 1;
+    }
+}
+
+void ProductFCUEfis::processEncoderCounts(const uint8_t *report, int reportLength, uint64_t buttonsLo, uint32_t buttonsHi) {
+    static_assert(sizeof(countedEncoders) / sizeof(countedEncoders[0]) == EncoderCount);
+
+    if (reportLength < countedEncoders[EncoderCount - 1].countOffset + 2) {
+        return;
+    }
+
+    bool baseline = !encoderCountsValid;
+    encoderCountsValid = true;
+
+    for (int i = 0; i < EncoderCount; ++i) {
+        const CountedEncoder &encoder = countedEncoders[i];
+        uint16_t count = report[encoder.countOffset] | (report[encoder.countOffset + 1] << 8);
+        int16_t delta = static_cast<int16_t>(count - lastEncoderCounts[i]);
+        lastEncoderCounts[i] = count;
+
+        if (baseline) {
+            continue;
+        }
+
+        if (std::abs(delta) > maxEncoderStepsPerReport) {
+            unverifiedCountBalance[i] = 0;
+            unverifiedPulseCount[i] = 0;
+            encoderQuietReports[i] = 0;
+            continue;
+        }
+
+        if (encoderCountsVerified[i]) {
+            uint16_t button = delta > 0 ? encoder.increaseButton : encoder.decreaseButton;
+            std::deque<uint16_t> &clicks = pendingEncoderClicks[i];
+            for (int step = 0; step < std::abs(delta) && clicks.size() < maxPendingEncoderClicks; ++step) {
+                clicks.push_back(button);
+            }
+            continue;
+        }
+
+        bool increaseHeld = buttonBit(buttonsLo, buttonsHi, encoder.increaseButton);
+        bool decreaseHeld = buttonBit(buttonsLo, buttonsHi, encoder.decreaseButton);
+        int pulses = (increaseHeld && !buttonBit(lastButtonStateLo, lastButtonStateHi, encoder.increaseButton) ? 1 : 0) -
+                     (decreaseHeld && !buttonBit(lastButtonStateLo, lastButtonStateHi, encoder.decreaseButton) ? 1 : 0);
+
+        unverifiedCountBalance[i] += delta - pulses;
+        unverifiedPulseCount[i] += std::abs(pulses);
+
+        if (delta != 0 || increaseHeld || decreaseHeld) {
+            encoderQuietReports[i] = 0;
+            continue;
+        }
+
+        if (++encoderQuietReports[i] != encoderVerificationQuietReports) {
+            continue;
+        }
+
+        if (unverifiedCountBalance[i] != 0) {
+            unverifiedCountBalance[i] = 0;
+            unverifiedPulseCount[i] = 0;
+        } else if (unverifiedPulseCount[i] >= encoderVerificationPulses) {
+            encoderCountsVerified[i] = true;
+        }
+    }
+}
+
+void ProductFCUEfis::releasePendingEncoderClicks() {
+    for (std::deque<uint16_t> &clicks : pendingEncoderClicks) {
+        if (clicks.empty()) {
+            continue;
+        }
+
+        uint16_t button = clicks.front();
+        clicks.pop_front();
+        didReceiveButton(button, true);
+        didReceiveButton(button, false);
+    }
+}
+
+void ProductFCUEfis::clearPendingEncoderClicks() {
+    for (std::deque<uint16_t> &clicks : pendingEncoderClicks) {
+        clicks.clear();
+    }
+}
+
+bool ProductFCUEfis::isCountedEncoderButton(uint16_t hardwareButtonIndex) const {
+    for (int i = 0; i < EncoderCount; ++i) {
+        if (encoderCountsVerified[i] && (countedEncoders[i].decreaseButton == hardwareButtonIndex || countedEncoders[i].increaseButton == hardwareButtonIndex)) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
 void ProductFCUEfis::didReceiveData(int reportId, uint8_t *report, int reportLength) {
     if (!connected || !profile || !report || reportLength <= 0) {
+        encoderCountsValid = false;
+        clearPendingEncoderClicks();
         return;
     }
 
@@ -623,6 +746,8 @@ void ProductFCUEfis::didReceiveData(int reportId, uint8_t *report, int reportLen
         buttonsHi |= ((uint32_t) report[i + 9]) << (8 * i);
     }
 
+    processEncoderCounts(report, reportLength, buttonsLo, buttonsHi);
+
     if (buttonsLo == lastButtonStateLo && buttonsHi == lastButtonStateHi) {
         return;
     }
@@ -637,7 +762,7 @@ void ProductFCUEfis::didReceiveData(int reportId, uint8_t *report, int reportLen
         for (int bitIndex = 0; bitIndex < 8; bitIndex++) {
             int hardwareButtonIndex = (byteIndex - 1) * 8 + bitIndex; // Subtract 1 to start at button 0
             bool pressed = (buttonByte & (1 << bitIndex)) != 0;
-            didReceiveButton(hardwareButtonIndex, pressed);
+            didReceiveButton(hardwareButtonIndex, pressed && !isCountedEncoderButton(hardwareButtonIndex));
         }
     }
 
@@ -648,7 +773,7 @@ void ProductFCUEfis::didReceiveData(int reportId, uint8_t *report, int reportLen
         for (int bitIndex = 0; bitIndex < 8; bitIndex++) {
             int hardwareButtonIndex = 64 + (byteIndex - 9) * 8 + bitIndex; // EFIS-R starts at button 64
             bool pressed = (buttonByte & (1 << bitIndex)) != 0;
-            didReceiveButton(hardwareButtonIndex, pressed);
+            didReceiveButton(hardwareButtonIndex, pressed && !isCountedEncoderButton(hardwareButtonIndex));
         }
     }
 
@@ -659,7 +784,7 @@ void ProductFCUEfis::didReceiveData(int reportId, uint8_t *report, int reportLen
         for (int bitIndex = 0; bitIndex < 8; bitIndex++) {
             int hardwareButtonIndex = 32 + (byteIndex - 5) * 8 + bitIndex; // EFIS-L starts at button 32
             bool pressed = (buttonByte & (1 << bitIndex)) != 0;
-            didReceiveButton(hardwareButtonIndex, pressed);
+            didReceiveButton(hardwareButtonIndex, pressed && !isCountedEncoderButton(hardwareButtonIndex));
         }
     }
 }

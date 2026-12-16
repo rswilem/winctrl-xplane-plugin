@@ -69,6 +69,7 @@ The matrix below shows device and aircraft compatibility. Aircraft are listed ve
 | **Felis 747-200 Classic** | &check; | &check; | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; | &nbsp; | &check; |
 | **Magknight 787** | &check; | &nbsp; | &nbsp; | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; |
 | **Aerobask Phenom 300** | &check; | &check; | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; | &nbsp; | &check; |
+| **Aerobask Falcon 8X** | &check; | &check; | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; | &nbsp; | &check; |
 | **Tu-154B2 CE** | &check; | &check; | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; | &nbsp; | &check; |
 | **felis742-ltn** | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; |
 | **rotatemd80** | &nbsp; | &check; | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; |

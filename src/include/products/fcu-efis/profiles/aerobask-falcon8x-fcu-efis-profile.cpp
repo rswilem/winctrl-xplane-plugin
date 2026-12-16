@@ -114,7 +114,7 @@ AerobaskFalcon8XFCUEfisProfile::AerobaskFalcon8XFCUEfisProfile(ProductFCUEfis *p
 }
 
 bool AerobaskFalcon8XFCUEfisProfile::isHeadingModeEngaged() {
-    return Dataref::getInstance()->getCached<bool>("aerobask/otto/lit_hdg_trk");
+    return Dataref::getInstance()->getCached<float>("aerobask/otto/lit_hdg_trk") > 0.5f;
 }
 
 // The FGP keeps its HDG/TRK preselect internally and only copies it to the sim dial while

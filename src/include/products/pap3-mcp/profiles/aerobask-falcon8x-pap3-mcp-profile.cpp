@@ -91,7 +91,7 @@ AerobaskFalcon8XPAP3MCPProfile::AerobaskFalcon8XPAP3MCPProfile(ProductPAP3MCP *p
 }
 
 bool AerobaskFalcon8XPAP3MCPProfile::isHeadingModeEngaged() {
-    return Dataref::getInstance()->getCached<bool>("aerobask/otto/lit_hdg_trk");
+    return Dataref::getInstance()->getCached<float>("aerobask/otto/lit_hdg_trk") > 0.5f;
 }
 
 static int wrapHeading(int degrees) {

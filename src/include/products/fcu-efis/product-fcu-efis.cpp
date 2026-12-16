@@ -21,6 +21,7 @@
 #include "profiles/kingair350-fcu-efis-profile.h"
 #include "profiles/laminar-737-fcu-efis-profile.h"
 #include "profiles/laminar-a333-fcu-efis-profile.h"
+#include "profiles/magknight787-fcu-efis-profile.h"
 #include "profiles/pa28-fcu-efis-profile.h"
 #include "profiles/q4xp-fcu-efis-profile.h"
 #include "profiles/rotatemd11-fcu-efis-profile.h"
@@ -146,6 +147,9 @@ void ProductFCUEfis::setProfileForCurrentAircraft() {
         profileReady = true;
     } else if (A220FCUEfisProfile::IsEligible()) {
         profile = new A220FCUEfisProfile(this);
+        profileReady = true;
+    } else if (Magknight787FCUEfisProfile::IsEligible()) {
+        profile = new Magknight787FCUEfisProfile(this);
         profileReady = true;
     } else {
         profile = nullptr;

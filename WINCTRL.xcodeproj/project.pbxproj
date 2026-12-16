@@ -16,6 +16,8 @@
 		838AA8B52EEF2918006444F6 /* ff350-fcu-efis-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 838AA8B42EEF2918006444F6 /* ff350-fcu-efis-profile.cpp */; };
 		992CCB202BF97EA534F7C98C /* sparky744-fcu-efis-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 47B7241413C5ED0B0A9A0EE9 /* sparky744-fcu-efis-profile.cpp */; };
 		A2200000000000000000B0F1 /* a220-fcu-efis-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A2200000000000000000C0FE /* a220-fcu-efis-profile.cpp */; };
+		787B0000000000000000B0F1 /* magknight787-fcu-efis-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 787B0000000000000000C0FE /* magknight787-fcu-efis-profile.cpp */; };
+		787B0000000000000000B0F2 /* magknight787-fcu-efis-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 787B0000000000000000C0FE /* magknight787-fcu-efis-profile.cpp */; };
 		A2200000000000000000B0F2 /* a220-fcu-efis-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A2200000000000000000C0FE /* a220-fcu-efis-profile.cpp */; };
 		A2200000000000000000B0F3 /* a220-fmc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A2200000000000000000C0FC /* a220-fmc-profile.cpp */; };
 		A2200000000000000000B0F4 /* a220-fmc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A2200000000000000000C0FC /* a220-fmc-profile.cpp */; };
@@ -371,6 +373,8 @@
 		A2200000000000000000A0FE /* a220-fcu-efis-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "a220-fcu-efis-profile.h"; sourceTree = "<group>"; };
 		A2200000000000000000C0FC /* a220-fmc-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "a220-fmc-profile.cpp"; sourceTree = "<group>"; };
 		A2200000000000000000C0FE /* a220-fcu-efis-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "a220-fcu-efis-profile.cpp"; sourceTree = "<group>"; };
+		787B0000000000000000A0FE /* magknight787-fcu-efis-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "magknight787-fcu-efis-profile.h"; sourceTree = "<group>"; };
+		787B0000000000000000C0FE /* magknight787-fcu-efis-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "magknight787-fcu-efis-profile.cpp"; sourceTree = "<group>"; };
 		AF1720C82FB71A19004849B1 /* c172-afl-fcu-efis-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "c172-afl-fcu-efis-profile.h"; sourceTree = "<group>"; };
 		AF1720C92FB71A19004849B1 /* c172-afl-fcu-efis-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "c172-afl-fcu-efis-profile.cpp"; sourceTree = "<group>"; };
 		AF9A28C82FB71A19004849B1 /* pa28-fcu-efis-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "pa28-fcu-efis-profile.h"; sourceTree = "<group>"; };
@@ -1137,6 +1141,8 @@
 				F6C69C0D2EC0DAE300BFDA65 /* laminar-737-fcu-efis-profile.cpp */,
 				A2200000000000000000A0FE /* a220-fcu-efis-profile.h */,
 				A2200000000000000000C0FE /* a220-fcu-efis-profile.cpp */,
+				787B0000000000000000A0FE /* magknight787-fcu-efis-profile.h */,
+				787B0000000000000000C0FE /* magknight787-fcu-efis-profile.cpp */,
 				B5800000000000000000A0FE /* b58-fcu-efis-profile.h */,
 				B5800000000000000000C0FE /* b58-fcu-efis-profile.cpp */,
 				AF1720C82FB71A19004849B1 /* c172-afl-fcu-efis-profile.h */,
@@ -1545,6 +1551,7 @@
 				F6C2086A2FC9702A006973EE /* rotatemd11-fcu-efis-profile.cpp in Sources */,
 				F67B29CC2FB71A19004849B1 /* c172-laminar-fcu-efis-profile.cpp in Sources */,
 				A2200000000000000000B0F1 /* a220-fcu-efis-profile.cpp in Sources */,
+				787B0000000000000000B0F1 /* magknight787-fcu-efis-profile.cpp in Sources */,
 				B5800000000000000000B0F1 /* b58-fcu-efis-profile.cpp in Sources */,
 				AF1720CC2FB71A19004849B1 /* c172-afl-fcu-efis-profile.cpp in Sources */,
 				AF9A28CC2FB71A19004849B1 /* pa28-fcu-efis-profile.cpp in Sources */,
@@ -1661,6 +1668,7 @@
 				F635AD4B2E05819E005D6CDC /* usbdevice_mac.cpp in Sources */,
 				F67B29CE2FB71A19004849B1 /* c172-laminar-fcu-efis-profile.cpp in Sources */,
 				A2200000000000000000B0F2 /* a220-fcu-efis-profile.cpp in Sources */,
+				787B0000000000000000B0F2 /* magknight787-fcu-efis-profile.cpp in Sources */,
 				F662AA0A304C332300FAC102 /* ffa320-fmc-profile.cpp in Sources */,
 				B5800000000000000000B0F2 /* b58-fcu-efis-profile.cpp in Sources */,
 				AF1720CE2FB71A19004849B1 /* c172-afl-fcu-efis-profile.cpp in Sources */,

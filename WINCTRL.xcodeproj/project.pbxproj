@@ -325,10 +325,13 @@
 		9C28A0033010000000AA0001 /* pa28-rmp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9C28A0013010000000AA0001 /* pa28-rmp-profile.cpp */; };
 		9C28A0043010000000AA0001 /* pa28-rmp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9C28A0013010000000AA0001 /* pa28-rmp-profile.cpp */; };
 		AEB000000000000000000011 /* aerobask-phenom-fmc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AEB00000000000000000001C /* aerobask-phenom-fmc-profile.cpp */; };
+		F8A000000000000000000011 /* aerobask-falcon8x-fmc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = F8A00000000000000000001C /* aerobask-falcon8x-fmc-profile.cpp */; };
 		7154CE000000000000000004 /* tu-154-ce-fmc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7154CE000000000000000002 /* tu-154-ce-fmc-profile.cpp */; };
 		AEB000000000000000000012 /* aerobask-phenom-fmc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AEB00000000000000000001C /* aerobask-phenom-fmc-profile.cpp */; };
+		F8A000000000000000000012 /* aerobask-falcon8x-fmc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = F8A00000000000000000001C /* aerobask-falcon8x-fmc-profile.cpp */; };
 		7154CE000000000000000003 /* tu-154-ce-fmc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7154CE000000000000000002 /* tu-154-ce-fmc-profile.cpp */; };
 		AEB000000000000000000021 /* aerobask-phenom-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AEB00000000000000000002C /* aerobask-phenom-pap3-mcp-profile.cpp */; };
+		F8A000000000000000000021 /* aerobask-falcon8x-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = F8A00000000000000000002C /* aerobask-falcon8x-pap3-mcp-profile.cpp */; };
 		7154CE000000000000000008 /* tu-154-ce-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7154CE000000000000000006 /* tu-154-ce-pap3-mcp-profile.cpp */; };
 		A4C4A9300000000000000003 /* q4xp-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A4C4A9300000000000000002 /* q4xp-pap3-mcp-profile.cpp */; };
 		A4C4A9300000000000000033 /* rotatemd80-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A4C4A9300000000000000032 /* rotatemd80-pap3-mcp-profile.cpp */; };
@@ -337,20 +340,25 @@
 		A4C4A9300000000000000034 /* rotatemd80-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A4C4A9300000000000000032 /* rotatemd80-pap3-mcp-profile.cpp */; };
 		A4C4A9300000000000000024 /* dwsim-atr72-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A4C4A9300000000000000022 /* dwsim-atr72-pap3-mcp-profile.cpp */; };
 		AEB000000000000000000022 /* aerobask-phenom-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AEB00000000000000000002C /* aerobask-phenom-pap3-mcp-profile.cpp */; };
+		F8A000000000000000000022 /* aerobask-falcon8x-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = F8A00000000000000000002C /* aerobask-falcon8x-pap3-mcp-profile.cpp */; };
 		7154CE000000000000000007 /* tu-154-ce-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7154CE000000000000000006 /* tu-154-ce-pap3-mcp-profile.cpp */; };
 		AEB000000000000000000031 /* aerobask-phenom-pdc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AEB00000000000000000003C /* aerobask-phenom-pdc-profile.cpp */; };
+		F8A000000000000000000031 /* aerobask-falcon8x-pdc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = F8A00000000000000000003C /* aerobask-falcon8x-pdc-profile.cpp */; };
 		7154CE00000000000000000C /* tu-154-ce-pdc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7154CE00000000000000000A /* tu-154-ce-pdc-profile.cpp */; };
 		4D1100000000000000000003 /* rotatemd11-pdc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4D1100000000000000000002 /* rotatemd11-pdc-profile.cpp */; };
 		4D1100000000000000000004 /* rotatemd11-pdc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4D1100000000000000000002 /* rotatemd11-pdc-profile.cpp */; };
 		AEB000000000000000000032 /* aerobask-phenom-pdc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AEB00000000000000000003C /* aerobask-phenom-pdc-profile.cpp */; };
+		F8A000000000000000000032 /* aerobask-falcon8x-pdc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = F8A00000000000000000003C /* aerobask-falcon8x-pdc-profile.cpp */; };
 		7154CE00000000000000000B /* tu-154-ce-pdc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7154CE00000000000000000A /* tu-154-ce-pdc-profile.cpp */; };
 		AEB000000000000000000041 /* aerobask-phenom-rmp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AEB00000000000000000004C /* aerobask-phenom-rmp-profile.cpp */; };
+		F8A000000000000000000041 /* aerobask-falcon8x-rmp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = F8A00000000000000000004C /* aerobask-falcon8x-rmp-profile.cpp */; };
 		A333A0000000000000000003 /* laminar-a333-rmp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A333A0000000000000000002 /* laminar-a333-rmp-profile.cpp */; };
 		A333A0000000000000000004 /* laminar-a333-rmp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A333A0000000000000000002 /* laminar-a333-rmp-profile.cpp */; };
 		7154CE000000000000000010 /* tu-154-ce-rmp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7154CE00000000000000000E /* tu-154-ce-rmp-profile.cpp */; };
 		4D1100000000000000000007 /* rotatemd11-rmp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4D1100000000000000000006 /* rotatemd11-rmp-profile.cpp */; };
 		4D1100000000000000000008 /* rotatemd11-rmp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4D1100000000000000000006 /* rotatemd11-rmp-profile.cpp */; };
 		AEB000000000000000000042 /* aerobask-phenom-rmp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AEB00000000000000000004C /* aerobask-phenom-rmp-profile.cpp */; };
+		F8A000000000000000000042 /* aerobask-falcon8x-rmp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = F8A00000000000000000004C /* aerobask-falcon8x-rmp-profile.cpp */; };
 		7154CE00000000000000000F /* tu-154-ce-rmp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 7154CE00000000000000000E /* tu-154-ce-rmp-profile.cpp */; };
 /* End PBXBuildFile section */
 
@@ -691,12 +699,16 @@
 		9C28A0023010000000AA0001 /* pa28-rmp-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "pa28-rmp-profile.h"; sourceTree = "<group>"; };
 		9C28A0013010000000AA0001 /* pa28-rmp-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "pa28-rmp-profile.cpp"; sourceTree = "<group>"; };
 		AEB00000000000000000001A /* aerobask-phenom-fmc-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "aerobask-phenom-fmc-profile.h"; sourceTree = "<group>"; };
+		F8A00000000000000000001A /* aerobask-falcon8x-fmc-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "aerobask-falcon8x-fmc-profile.h"; sourceTree = "<group>"; };
 		7154CE000000000000000001 /* tu-154-ce-fmc-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "tu-154-ce-fmc-profile.h"; sourceTree = "<group>"; };
 		AEB00000000000000000001C /* aerobask-phenom-fmc-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "aerobask-phenom-fmc-profile.cpp"; sourceTree = "<group>"; };
+		F8A00000000000000000001C /* aerobask-falcon8x-fmc-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "aerobask-falcon8x-fmc-profile.cpp"; sourceTree = "<group>"; };
 		7154CE000000000000000002 /* tu-154-ce-fmc-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "tu-154-ce-fmc-profile.cpp"; sourceTree = "<group>"; };
 		AEB00000000000000000002A /* aerobask-phenom-pap3-mcp-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "aerobask-phenom-pap3-mcp-profile.h"; sourceTree = "<group>"; };
+		F8A00000000000000000002A /* aerobask-falcon8x-pap3-mcp-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "aerobask-falcon8x-pap3-mcp-profile.h"; sourceTree = "<group>"; };
 		7154CE000000000000000005 /* tu-154-ce-pap3-mcp-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "tu-154-ce-pap3-mcp-profile.h"; sourceTree = "<group>"; };
 		AEB00000000000000000002C /* aerobask-phenom-pap3-mcp-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "aerobask-phenom-pap3-mcp-profile.cpp"; sourceTree = "<group>"; };
+		F8A00000000000000000002C /* aerobask-falcon8x-pap3-mcp-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "aerobask-falcon8x-pap3-mcp-profile.cpp"; sourceTree = "<group>"; };
 		7154CE000000000000000006 /* tu-154-ce-pap3-mcp-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "tu-154-ce-pap3-mcp-profile.cpp"; sourceTree = "<group>"; };
 		A4C4A9300000000000000001 /* q4xp-pap3-mcp-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "q4xp-pap3-mcp-profile.h"; sourceTree = "<group>"; };
 		A4C4A9300000000000000002 /* q4xp-pap3-mcp-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "q4xp-pap3-mcp-profile.cpp"; sourceTree = "<group>"; };
@@ -705,14 +717,18 @@
 		A4C4A9300000000000000021 /* dwsim-atr72-pap3-mcp-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "dwsim-atr72-pap3-mcp-profile.h"; sourceTree = "<group>"; };
 		A4C4A9300000000000000022 /* dwsim-atr72-pap3-mcp-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "dwsim-atr72-pap3-mcp-profile.cpp"; sourceTree = "<group>"; };
 		AEB00000000000000000003A /* aerobask-phenom-pdc-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "aerobask-phenom-pdc-profile.h"; sourceTree = "<group>"; };
+		F8A00000000000000000003A /* aerobask-falcon8x-pdc-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "aerobask-falcon8x-pdc-profile.h"; sourceTree = "<group>"; };
 		7154CE000000000000000009 /* tu-154-ce-pdc-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "tu-154-ce-pdc-profile.h"; sourceTree = "<group>"; };
 		AEB00000000000000000003C /* aerobask-phenom-pdc-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "aerobask-phenom-pdc-profile.cpp"; sourceTree = "<group>"; };
+		F8A00000000000000000003C /* aerobask-falcon8x-pdc-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "aerobask-falcon8x-pdc-profile.cpp"; sourceTree = "<group>"; };
 		7154CE00000000000000000A /* tu-154-ce-pdc-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "tu-154-ce-pdc-profile.cpp"; sourceTree = "<group>"; };
 		4D1100000000000000000001 /* rotatemd11-pdc-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "rotatemd11-pdc-profile.h"; sourceTree = "<group>"; };
 		4D1100000000000000000002 /* rotatemd11-pdc-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "rotatemd11-pdc-profile.cpp"; sourceTree = "<group>"; };
 		AEB00000000000000000004A /* aerobask-phenom-rmp-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "aerobask-phenom-rmp-profile.h"; sourceTree = "<group>"; };
+		F8A00000000000000000004A /* aerobask-falcon8x-rmp-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "aerobask-falcon8x-rmp-profile.h"; sourceTree = "<group>"; };
 		7154CE00000000000000000D /* tu-154-ce-rmp-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "tu-154-ce-rmp-profile.h"; sourceTree = "<group>"; };
 		AEB00000000000000000004C /* aerobask-phenom-rmp-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "aerobask-phenom-rmp-profile.cpp"; sourceTree = "<group>"; };
+		F8A00000000000000000004C /* aerobask-falcon8x-rmp-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "aerobask-falcon8x-rmp-profile.cpp"; sourceTree = "<group>"; };
 		A333A0000000000000000001 /* laminar-a333-rmp-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "laminar-a333-rmp-profile.h"; sourceTree = "<group>"; };
 		A333A0000000000000000002 /* laminar-a333-rmp-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "laminar-a333-rmp-profile.cpp"; sourceTree = "<group>"; };
 		7154CE00000000000000000E /* tu-154-ce-rmp-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "tu-154-ce-rmp-profile.cpp"; sourceTree = "<group>"; };
@@ -777,8 +793,10 @@
 				63B6E5A60A7DB918D895DC89 /* cl650-rmp-profile.h */,
 				E858DBBD741036E1627B4157 /* cl650-rmp-profile.cpp */,
 				AEB00000000000000000004A /* aerobask-phenom-rmp-profile.h */,
+				F8A00000000000000000004A /* aerobask-falcon8x-rmp-profile.h */,
 				7154CE00000000000000000D /* tu-154-ce-rmp-profile.h */,
 				AEB00000000000000000004C /* aerobask-phenom-rmp-profile.cpp */,
+				F8A00000000000000000004C /* aerobask-falcon8x-rmp-profile.cpp */,
 				A333A0000000000000000001 /* laminar-a333-rmp-profile.h */,
 				A333A0000000000000000002 /* laminar-a333-rmp-profile.cpp */,
 				7154CE00000000000000000E /* tu-154-ce-rmp-profile.cpp */,
@@ -964,8 +982,10 @@
 				66CE6E5F0EF8F2CF646BFF9B /* felis-742-fmc-profile.h */,
 				23AAFAF72D65D1BD01071823 /* felis-742-fmc-profile.cpp */,
 				AEB00000000000000000001A /* aerobask-phenom-fmc-profile.h */,
+				F8A00000000000000000001A /* aerobask-falcon8x-fmc-profile.h */,
 				7154CE000000000000000001 /* tu-154-ce-fmc-profile.h */,
 				AEB00000000000000000001C /* aerobask-phenom-fmc-profile.cpp */,
+				F8A00000000000000000001C /* aerobask-falcon8x-fmc-profile.cpp */,
 				7154CE000000000000000002 /* tu-154-ce-fmc-profile.cpp */,
 				787A0000000000000000A0F1 /* magknight787-fmc-profile.h */,
 				787A0000000000000000C0F1 /* magknight787-fmc-profile.cpp */,
@@ -1206,8 +1226,10 @@
 				B5800000000000000000A0FD /* b58-pap3-mcp-profile.h */,
 				B5800000000000000000C0FD /* b58-pap3-mcp-profile.cpp */,
 				AEB00000000000000000002A /* aerobask-phenom-pap3-mcp-profile.h */,
+				F8A00000000000000000002A /* aerobask-falcon8x-pap3-mcp-profile.h */,
 				7154CE000000000000000005 /* tu-154-ce-pap3-mcp-profile.h */,
 				AEB00000000000000000002C /* aerobask-phenom-pap3-mcp-profile.cpp */,
+				F8A00000000000000000002C /* aerobask-falcon8x-pap3-mcp-profile.cpp */,
 				7154CE000000000000000006 /* tu-154-ce-pap3-mcp-profile.cpp */,
 				A4C4A9300000000000000001 /* q4xp-pap3-mcp-profile.h */,
 				A4C4A9300000000000000002 /* q4xp-pap3-mcp-profile.cpp */,
@@ -1313,8 +1335,10 @@
 				A4C4A9300000000000000041 /* dwsim-atr72-pdc-profile.h */,
 				A4C4A9300000000000000042 /* dwsim-atr72-pdc-profile.cpp */,
 				AEB00000000000000000003A /* aerobask-phenom-pdc-profile.h */,
+				F8A00000000000000000003A /* aerobask-falcon8x-pdc-profile.h */,
 				7154CE000000000000000009 /* tu-154-ce-pdc-profile.h */,
 				AEB00000000000000000003C /* aerobask-phenom-pdc-profile.cpp */,
+				F8A00000000000000000003C /* aerobask-falcon8x-pdc-profile.cpp */,
 				7154CE00000000000000000A /* tu-154-ce-pdc-profile.cpp */,
 				4D1100000000000000000001 /* rotatemd11-pdc-profile.h */,
 				4D1100000000000000000002 /* rotatemd11-pdc-profile.cpp */,
@@ -1468,6 +1492,7 @@
 				9C28A0033010000000AA0001 /* pa28-rmp-profile.cpp in Sources */,
 				D91A475F593C3053EA90F2D8 /* cl650-rmp-profile.cpp in Sources */,
 				AEB000000000000000000041 /* aerobask-phenom-rmp-profile.cpp in Sources */,
+				F8A000000000000000000041 /* aerobask-falcon8x-rmp-profile.cpp in Sources */,
 				A333A0000000000000000003 /* laminar-a333-rmp-profile.cpp in Sources */,
 				7154CE000000000000000010 /* tu-154-ce-rmp-profile.cpp in Sources */,
 				4D1100000000000000000007 /* rotatemd11-rmp-profile.cpp in Sources */,
@@ -1477,12 +1502,14 @@
 				A4C4A9300000000000000053 /* rotatemd80-pdc-profile.cpp in Sources */,
 				A4C4A9300000000000000043 /* dwsim-atr72-pdc-profile.cpp in Sources */,
 				AEB000000000000000000031 /* aerobask-phenom-pdc-profile.cpp in Sources */,
+				F8A000000000000000000031 /* aerobask-falcon8x-pdc-profile.cpp in Sources */,
 				7154CE00000000000000000C /* tu-154-ce-pdc-profile.cpp in Sources */,
 				4D1100000000000000000003 /* rotatemd11-pdc-profile.cpp in Sources */,
 				E7184EB78A4EA145D27D068B /* felis-742-pap3-mcp-profile.cpp in Sources */,
 				4730B226291199DA6328D3F6 /* cl650-pap3-mcp-profile.cpp in Sources */,
 				C2A2E8B2497C3FA12C29D5EC /* felis-742-fmc-profile.cpp in Sources */,
 				AEB000000000000000000011 /* aerobask-phenom-fmc-profile.cpp in Sources */,
+				F8A000000000000000000011 /* aerobask-falcon8x-fmc-profile.cpp in Sources */,
 				7154CE000000000000000004 /* tu-154-ce-fmc-profile.cpp in Sources */,
 				787A0000000000000000B0F1 /* magknight787-fmc-profile.cpp in Sources */,
 				F6A1493D2E4F04AE00FB8395 /* zibo-fmc-profile.cpp in Sources */,
@@ -1492,6 +1519,7 @@
 				F6C6E0342E8D5DAA00558F46 /* laminar-737-pap3-mcp-profile.cpp in Sources */,
 				B5800000000000000000B0F3 /* b58-pap3-mcp-profile.cpp in Sources */,
 				AEB000000000000000000021 /* aerobask-phenom-pap3-mcp-profile.cpp in Sources */,
+				F8A000000000000000000021 /* aerobask-falcon8x-pap3-mcp-profile.cpp in Sources */,
 				7154CE000000000000000008 /* tu-154-ce-pap3-mcp-profile.cpp in Sources */,
 				A4C4A9300000000000000003 /* q4xp-pap3-mcp-profile.cpp in Sources */,
 				A4C4A9300000000000000033 /* rotatemd80-pap3-mcp-profile.cpp in Sources */,
@@ -1640,6 +1668,7 @@
 				9C28A0043010000000AA0001 /* pa28-rmp-profile.cpp in Sources */,
 				5244FC1C27BBA0427A10B451 /* cl650-rmp-profile.cpp in Sources */,
 				AEB000000000000000000042 /* aerobask-phenom-rmp-profile.cpp in Sources */,
+				F8A000000000000000000042 /* aerobask-falcon8x-rmp-profile.cpp in Sources */,
 				A333A0000000000000000004 /* laminar-a333-rmp-profile.cpp in Sources */,
 				7154CE00000000000000000F /* tu-154-ce-rmp-profile.cpp in Sources */,
 				4D1100000000000000000008 /* rotatemd11-rmp-profile.cpp in Sources */,
@@ -1649,12 +1678,14 @@
 				A4C4A9300000000000000054 /* rotatemd80-pdc-profile.cpp in Sources */,
 				A4C4A9300000000000000044 /* dwsim-atr72-pdc-profile.cpp in Sources */,
 				AEB000000000000000000032 /* aerobask-phenom-pdc-profile.cpp in Sources */,
+				F8A000000000000000000032 /* aerobask-falcon8x-pdc-profile.cpp in Sources */,
 				7154CE00000000000000000B /* tu-154-ce-pdc-profile.cpp in Sources */,
 				4D1100000000000000000004 /* rotatemd11-pdc-profile.cpp in Sources */,
 				49FAA1E3ABCDC6A1E2718082 /* felis-742-pap3-mcp-profile.cpp in Sources */,
 				9B7934BAE381C955E8AC693A /* cl650-pap3-mcp-profile.cpp in Sources */,
 				57EF9E58E791B83B5E22627D /* felis-742-fmc-profile.cpp in Sources */,
 				AEB000000000000000000012 /* aerobask-phenom-fmc-profile.cpp in Sources */,
+				F8A000000000000000000012 /* aerobask-falcon8x-fmc-profile.cpp in Sources */,
 				7154CE000000000000000003 /* tu-154-ce-fmc-profile.cpp in Sources */,
 				787A0000000000000000B0F2 /* magknight787-fmc-profile.cpp in Sources */,
 				F635AD462E0579E9005D6CDC /* usbcontroller_mac.cpp in Sources */,
@@ -1765,6 +1796,7 @@
 				F6C6E0312E8D5DAA00558F46 /* laminar-737-pap3-mcp-profile.cpp in Sources */,
 				B5800000000000000000B0F4 /* b58-pap3-mcp-profile.cpp in Sources */,
 				AEB000000000000000000022 /* aerobask-phenom-pap3-mcp-profile.cpp in Sources */,
+				F8A000000000000000000022 /* aerobask-falcon8x-pap3-mcp-profile.cpp in Sources */,
 				7154CE000000000000000007 /* tu-154-ce-pap3-mcp-profile.cpp in Sources */,
 				A4C4A9300000000000000004 /* q4xp-pap3-mcp-profile.cpp in Sources */,
 				A4C4A9300000000000000034 /* rotatemd80-pap3-mcp-profile.cpp in Sources */,

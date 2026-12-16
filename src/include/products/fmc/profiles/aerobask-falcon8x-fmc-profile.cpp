@@ -97,6 +97,7 @@ const std::map<char, FMCTextColor> &AerobaskFalcon8XFMCProfile::colorMap() const
 }
 
 void AerobaskFalcon8XFMCProfile::mapCharacter(std::vector<uint8_t> *buffer, uint8_t character, bool isFontSmall) {
+    buffer->push_back(' ');
 }
 
 void AerobaskFalcon8XFMCProfile::updatePage(std::vector<std::vector<char>> &page) {

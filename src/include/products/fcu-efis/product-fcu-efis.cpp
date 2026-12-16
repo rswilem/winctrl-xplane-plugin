@@ -51,6 +51,7 @@ ProductFCUEfis::ProductFCUEfis(HIDDeviceHandle hidDevice, uint16_t vendorId, uin
     displayData = {};
     lastUpdateCycle = 0;
     pressedButtonIndices = {};
+    forwardButtonReports = true;
 
     connect();
 }
@@ -713,8 +714,8 @@ void ProductFCUEfis::releasePendingEncoderClicks() {
 
         uint16_t button = clicks.front();
         clicks.pop_front();
-        didReceiveButton(button, true);
-        didReceiveButton(button, false);
+        handleButton(button, true);
+        handleButton(button, false);
     }
 }
 
@@ -763,6 +764,10 @@ void ProductFCUEfis::didReceiveData(int reportId, uint8_t *report, int reportLen
     lastButtonStateLo = buttonsLo;
     lastButtonStateHi = buttonsHi;
 
+#if APL
+    return;
+#endif
+
     // Process FCU buttons (bytes 1-4 = buttons 0-31)
     for (int byteIndex = 1; byteIndex <= 4 && byteIndex < reportLength; byteIndex++) {
         uint8_t buttonByte = report[byteIndex];
@@ -770,7 +775,7 @@ void ProductFCUEfis::didReceiveData(int reportId, uint8_t *report, int reportLen
         for (int bitIndex = 0; bitIndex < 8; bitIndex++) {
             int hardwareButtonIndex = (byteIndex - 1) * 8 + bitIndex; // Subtract 1 to start at button 0
             bool pressed = (buttonByte & (1 << bitIndex)) != 0;
-            didReceiveButton(hardwareButtonIndex, pressed && !isCountedEncoderButton(hardwareButtonIndex));
+            didReceiveButton(hardwareButtonIndex, pressed);
         }
     }
 
@@ -781,7 +786,7 @@ void ProductFCUEfis::didReceiveData(int reportId, uint8_t *report, int reportLen
         for (int bitIndex = 0; bitIndex < 8; bitIndex++) {
             int hardwareButtonIndex = 64 + (byteIndex - 9) * 8 + bitIndex; // EFIS-R starts at button 64
             bool pressed = (buttonByte & (1 << bitIndex)) != 0;
-            didReceiveButton(hardwareButtonIndex, pressed && !isCountedEncoderButton(hardwareButtonIndex));
+            didReceiveButton(hardwareButtonIndex, pressed);
         }
     }
 
@@ -792,12 +797,16 @@ void ProductFCUEfis::didReceiveData(int reportId, uint8_t *report, int reportLen
         for (int bitIndex = 0; bitIndex < 8; bitIndex++) {
             int hardwareButtonIndex = 32 + (byteIndex - 5) * 8 + bitIndex; // EFIS-L starts at button 32
             bool pressed = (buttonByte & (1 << bitIndex)) != 0;
-            didReceiveButton(hardwareButtonIndex, pressed && !isCountedEncoderButton(hardwareButtonIndex));
+            didReceiveButton(hardwareButtonIndex, pressed);
         }
     }
 }
 
 void ProductFCUEfis::didReceiveButton(uint16_t hardwareButtonIndex, bool pressed, uint8_t count) {
+    handleButton(hardwareButtonIndex, pressed && !isCountedEncoderButton(hardwareButtonIndex), count);
+}
+
+void ProductFCUEfis::handleButton(uint16_t hardwareButtonIndex, bool pressed, uint8_t count) {
     USBDevice::didReceiveButton(hardwareButtonIndex, pressed, count);
 
     if (!connected || !profile) {

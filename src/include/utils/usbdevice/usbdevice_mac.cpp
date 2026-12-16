@@ -94,7 +94,7 @@ void USBDevice::update() {
 void USBDevice::InputReportCallback(void *context, IOReturn result, void *sender, IOHIDReportType type, uint32_t reportID, uint8_t *report, CFIndex reportLength) {
     auto *self = static_cast<USBDevice *>(context);
     // Button reports stay on hidQueue; forwarding them too would double every press.
-    if (!self || !self->connected || result != kIOReturnSuccess || !report || reportLength <= 0 || reportID != 0xf0) {
+    if (!self || !self->connected || result != kIOReturnSuccess || !report || reportLength <= 0 || (reportID != 0xf0 && !(reportID == 1 && self->forwardButtonReports))) {
         return;
     }
 

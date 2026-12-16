@@ -40,6 +40,7 @@ class ProductFCUEfis : public USBDevice {
         void releasePendingEncoderClicks();
         void clearPendingEncoderClicks();
         bool isCountedEncoderButton(uint16_t hardwareButtonIndex) const;
+        void handleButton(uint16_t hardwareButtonIndex, bool pressed, uint8_t count = 1);
 
     public:
         ProductFCUEfis(HIDDeviceHandle hidDevice, uint16_t vendorId, uint16_t productId, std::string vendorName, std::string productName);

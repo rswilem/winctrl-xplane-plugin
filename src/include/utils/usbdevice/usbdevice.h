@@ -117,6 +117,7 @@ class USBDevice {
         std::atomic<bool> ioFailed{false};
 #endif
         bool profileReady = false;
+        bool forwardButtonReports = false;
         uint16_t vendorId;
         uint16_t productId;
         std::string vendorName;

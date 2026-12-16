@@ -3,6 +3,7 @@
 #include "appstate.h"
 #include "dataref.h"
 #include "plugins-menu.h"
+#include "profiles/aerobask-falcon8x-pdc-profile.h"
 #include "profiles/aerobask-phenom-pdc-profile.h"
 #include "profiles/cl650-pdc-profile.h"
 #include "profiles/felis-742-pdc-profile.h"
@@ -151,6 +152,9 @@ void ProductPDC::setProfileForCurrentAircraft() {
         profileReady = true;
     } else if (TolissPDCProfile::IsEligible()) {
         profile = new TolissPDCProfile(this);
+        profileReady = true;
+    } else if (AerobaskFalcon8XPDCProfile::IsEligible()) {
+        profile = new AerobaskFalcon8XPDCProfile(this);
         profileReady = true;
     } else {
         profile = nullptr;

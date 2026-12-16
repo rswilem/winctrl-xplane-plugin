@@ -210,6 +210,14 @@ namespace pap3mcp::lcd {
         drawDash(G1, p, HDG_UNITS);
     }
 
+    inline void drawAltDashes(Payload &p) {
+        drawDash(G1, p, ALT_TENS_KILO);
+        drawDash(G1, p, ALT_KILO);
+        drawDash(G1, p, ALT_HUNDREDS);
+        drawDash(G2, p, ALT_TENS);
+        drawDash(G2, p, ALT_UNITS);
+    }
+
     inline void drawVviDashes(Payload &p) {
         drawDash(G2, p, VSPD_KILO);
         drawDash(G2, p, VSPD_HUNDREDS);

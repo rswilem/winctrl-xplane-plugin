@@ -66,6 +66,7 @@ cl650|Hot Start CL650
 felis-742|Felis 747-200 Classic
 magknight787|Magknight 787
 aerobask-phenom|Aerobask Phenom 300
+aerobask-falcon8x|Aerobask Falcon 8X
 tu-154-ce|Tu-154B2 CE
 "
 

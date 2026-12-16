@@ -22,6 +22,7 @@
 #include "profiles/laminar-a333-fmc-profile.h"
 #include "profiles/laminar-citx-fmc-profile.h"
 #include "profiles/magknight787-fmc-profile.h"
+#include "profiles/aerobask-falcon8x-fmc-profile.h"
 #include "profiles/pa28-fmc-profile.h"
 #include "profiles/q4xp-fmc-profile.h"
 #include "profiles/rotatemd11-fmc-profile.h"
@@ -205,6 +206,10 @@ void ProductFMC::setProfileForCurrentAircraft() {
     } else if (DWSimATR72FMCProfile::IsEligible()) {
         clearDisplay();
         profile = new DWSimATR72FMCProfile(this);
+        profileReady = true;
+    } else if (AerobaskFalcon8XFMCProfile::IsEligible()) {
+        clearDisplay();
+        profile = new AerobaskFalcon8XFMCProfile(this);
         profileReady = true;
     } else {
         profile = nullptr;

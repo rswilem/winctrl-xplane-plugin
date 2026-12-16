@@ -3,6 +3,7 @@
 #include "appstate.h"
 #include "dataref.h"
 #include "plugins-menu.h"
+#include "profiles/aerobask-falcon8x-rmp-profile.h"
 #include "profiles/aerobask-phenom-rmp-profile.h"
 #include "profiles/cl650-rmp-profile.h"
 #include "profiles/felis-742-rmp-profile.h"
@@ -103,6 +104,9 @@ void ProductRMP::setProfileForCurrentAircraft() {
         profileReady = true;
     } else if (PA28RMPProfile::IsEligible()) {
         profile = new PA28RMPProfile(this);
+        profileReady = true;
+    } else if (AerobaskFalcon8XRMPProfile::IsEligible()) {
+        profile = new AerobaskFalcon8XRMPProfile(this);
         profileReady = true;
     } else {
         profile = nullptr;

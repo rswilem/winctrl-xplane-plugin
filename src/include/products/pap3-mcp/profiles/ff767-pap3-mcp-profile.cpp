@@ -1,12 +1,10 @@
 #include "ff767-pap3-mcp-profile.h"
 
 #include "dataref.h"
-#include "logger.hpp"
 #include "product-pap3-mcp.h"
 
 #include <algorithm>
 #include <cmath>
-#include <cstdio>
 #include <XPLMUtilities.h>
 
 namespace {
@@ -87,7 +85,6 @@ const std::vector<std::string> &FF767PAP3MCPProfile::displayDatarefs() const {
         "757Avionics/ap/hdg_act",
         "757Avionics/ap/alt_act",
         "757Avionics/ap/vs_act",
-        "757Avionics/ap/isMachSpdTargetInUse",
         "1-sim/AP/spdSetting",
         "1-sim/AP/hdgSetting",
         "1-sim/AP/altSetting",
@@ -156,15 +153,6 @@ void FF767PAP3MCPProfile::updateDisplayData(PAP3MCPDisplayData &data) {
     float heading = dataref->getCached<float>(hasAvionics ? "757Avionics/ap/hdg_act" : "1-sim/AP/hdgSetting");
     float altitude = dataref->getCached<float>(hasAvionics ? "757Avionics/ap/alt_act" : "1-sim/AP/altSetting");
     float verticalSpeed = dataref->getCached<float>(hasAvionics ? "757Avionics/ap/vs_act" : "1-sim/AP/vviSetting");
-
-    char settings[192];
-    snprintf(settings, sizeof(settings), "avionics=%d spd=%f hdg=%f alt=%f vs=%f iasmach=%d machTarget=%d",
-        hasAvionics, speed, heading, altitude, verticalSpeed, data.spdMach,
-        hasAvionics && dataref->getCached<bool>("757Avionics/ap/isMachSpdTargetInUse"));
-    if (lastLoggedSettings != settings) {
-        lastLoggedSettings = settings;
-        Logger::getInstance()->info("FF767 PAP3 MCP settings: %s\n", settings);
-    }
 
     data.speed = speed;
     data.heading = static_cast<int>(heading) % 360;

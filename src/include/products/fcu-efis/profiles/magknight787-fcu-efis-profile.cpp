@@ -12,8 +12,8 @@
 #include <XPLMUtilities.h>
 
 static constexpr const char *kTotalWatts = "aero787/electrical/totalWatts";
-static constexpr const char *kAircraftBaroStd = "aero787/cockpit/baroStd";
-static constexpr const char *kAircraftBaroHpa = "aero787/cockpit/baroHpa";
+static constexpr const char *kAircraftBaroStd[2] = {"aero787/cockpit/left/baroStd", "aero787/cockpit/right/baroStd"};
+static constexpr const char *kAircraftBaroHpa[2] = {"aero787/cockpit/left/baroHpa", "aero787/cockpit/right/baroHpa"};
 static constexpr const char *kBaro[2] = {"sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot", "sim/cockpit2/gauges/actuators/barometer_setting_in_hg_copilot"};
 static constexpr const char *kBaroStd[2] = {"sim/cockpit2/gauges/actuators/barometer_setting_is_std_pilot", "sim/cockpit2/gauges/actuators/barometer_setting_is_std_copilot"};
 static constexpr const char *kAltStep = "sim/aircraft/autopilot/alt_step_ft";
@@ -27,8 +27,10 @@ static int datarefTypes(const char *ref) {
 Magknight787FCUEfisProfile::Magknight787FCUEfisProfile(ProductFCUEfis *product) : FCUEfisAircraftProfile(product) {
     auto dm = Dataref::getInstance();
 
-    aircraftBaroStdTypes = datarefTypes(kAircraftBaroStd);
-    aircraftBaroUnitTypes = datarefTypes(kAircraftBaroHpa);
+    aircraftBaroStdTypes[0] = datarefTypes(kAircraftBaroStd[0]);
+    aircraftBaroStdTypes[1] = datarefTypes(kAircraftBaroStd[1]);
+    aircraftBaroUnitTypes[0] = datarefTypes(kAircraftBaroHpa[0]);
+    aircraftBaroUnitTypes[1] = datarefTypes(kAircraftBaroHpa[1]);
     bool metric = dm->get<int>("sim/physics/metric_press") != 0;
     baroIsHpa[0] = metric;
     baroIsHpa[1] = metric;
@@ -50,12 +52,16 @@ Magknight787FCUEfisProfile::Magknight787FCUEfisProfile(ProductFCUEfis *product) 
         kBaroStd[1],
     };
 
-    if (aircraftBaroStdTypes) {
-        datarefs.push_back(kAircraftBaroStd);
+    for (int side = 0; side < 2; ++side) {
+        if (aircraftBaroStdTypes[side]) {
+            datarefs.push_back(kAircraftBaroStd[side]);
+        }
     }
 
-    if (aircraftBaroUnitTypes) {
-        datarefs.push_back(kAircraftBaroHpa);
+    for (int side = 0; side < 2; ++side) {
+        if (aircraftBaroUnitTypes[side]) {
+            datarefs.push_back(kAircraftBaroHpa[side]);
+        }
     }
 
     dm->monitorExistingDataref<float>(kTotalWatts, [product](float watts) {
@@ -277,24 +283,24 @@ void Magknight787FCUEfisProfile::writeAircraftSlot(const char *ref, int types, i
 }
 
 bool Magknight787FCUEfisProfile::baroUnitIsHpa(int side) {
-    if (aircraftBaroUnitTypes) {
-        return readAircraftSlot(kAircraftBaroHpa, aircraftBaroUnitTypes, side, true) != 0;
+    if (aircraftBaroUnitTypes[side]) {
+        return readAircraftSlot(kAircraftBaroHpa[side], aircraftBaroUnitTypes[side], 0, true) != 0;
     }
 
     return baroIsHpa[side];
 }
 
 bool Magknight787FCUEfisProfile::baroIsStd(int side) {
-    if (aircraftBaroStdTypes) {
-        return readAircraftSlot(kAircraftBaroStd, aircraftBaroStdTypes, side, true) != 0;
+    if (aircraftBaroStdTypes[side]) {
+        return readAircraftSlot(kAircraftBaroStd[side], aircraftBaroStdTypes[side], 0, true) != 0;
     }
 
     return Dataref::getInstance()->getCached<int>(kBaroStd[side]) != 0;
 }
 
 void Magknight787FCUEfisProfile::toggleStd(int side) {
-    if (aircraftBaroStdTypes) {
-        writeAircraftSlot(kAircraftBaroStd, aircraftBaroStdTypes, side, readAircraftSlot(kAircraftBaroStd, aircraftBaroStdTypes, side, false) ? 0 : 1);
+    if (aircraftBaroStdTypes[side]) {
+        writeAircraftSlot(kAircraftBaroStd[side], aircraftBaroStdTypes[side], 0, readAircraftSlot(kAircraftBaroStd[side], aircraftBaroStdTypes[side], 0, false) ? 0 : 1);
         return;
     }
 
@@ -303,8 +309,8 @@ void Magknight787FCUEfisProfile::toggleStd(int side) {
 }
 
 void Magknight787FCUEfisProfile::setBaroUnit(int side, bool hpa) {
-    if (aircraftBaroUnitTypes) {
-        writeAircraftSlot(kAircraftBaroHpa, aircraftBaroUnitTypes, side, hpa ? 1 : 0);
+    if (aircraftBaroUnitTypes[side]) {
+        writeAircraftSlot(kAircraftBaroHpa[side], aircraftBaroUnitTypes[side], 0, hpa ? 1 : 0);
         return;
     }
 

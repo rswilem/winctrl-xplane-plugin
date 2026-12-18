@@ -10,8 +10,8 @@
 class Magknight787FCUEfisProfile : public FCUEfisAircraftProfile {
     private:
         std::vector<std::string> datarefs;
-        int aircraftBaroStdTypes = 0;
-        int aircraftBaroUnitTypes = 0;
+        int aircraftBaroStdTypes[2] = {0, 0};
+        int aircraftBaroUnitTypes[2] = {0, 0};
         bool baroIsHpa[2] = {false, false};
 
         bool isPowered();

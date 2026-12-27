@@ -230,8 +230,8 @@ const std::unordered_map<uint16_t, FCUEfisButtonDef> &TolissFCUEfisProfile::butt
         {0, {"MACH", "toliss_airbus/ias_mach_button_push"}},
         {1, {"LOC", "AirbusFBW/LOCbutton"}},
         {2, {"TRK", "toliss_airbus/hdgtrk_button_push"}},
-        {3, {"AP1", "AirbusFBW/AP1Engage", FCUEfisDatarefType::TOGGLE_VALUE}},
-        {4, {"AP2", "AirbusFBW/AP2Engage", FCUEfisDatarefType::TOGGLE_VALUE}},
+        {3, {"AP1", "toliss_airbus/ap1_push"}},
+        {4, {"AP2", "toliss_airbus/ap2_push"}},
         {5, {"A/THR", "AirbusFBW/ATHRbutton"}},
         {6, {"EXPED", "AirbusFBW/EXPEDbutton"}},
         {7, {"METRIC", "toliss_airbus/metric_alt_button_push"}},
@@ -367,7 +367,13 @@ void TolissFCUEfisProfile::updateDisplayData(FCUDisplayData &data) {
     }
 
     // Format FCU altitude display
-    float altitude = datarefManager->getCached<float>("toliss_airbus/pfdoutputs/general/ap_altitude_reference");
+    float altitude = -1.0f;
+    if (datarefManager->exists("toliss_airbus/pfdoutputs/general/ap_altitude_reference")) {
+        altitude = datarefManager->getCached<float>("toliss_airbus/pfdoutputs/general/ap_altitude_reference");
+    }
+    if (altitude <= 0) {
+        altitude = datarefManager->getCached<float>("sim/cockpit/autopilot/altitude");
+    }
     if (altitude >= 0) {
         int altInt = static_cast<int>(altitude);
         std::stringstream ss;

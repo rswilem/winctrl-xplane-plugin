@@ -102,6 +102,7 @@ const std::vector<std::string> &TolissPAP3MCPProfile::displayDatarefs() const {
         "AirbusFBW/HDGdashed",
         "AirbusFBW/HDGTRKmode",
 
+        "sim/cockpit/autopilot/altitude",
         "toliss_airbus/pfdoutputs/general/ap_altitude_reference",
 
         "sim/cockpit/autopilot/vertical_velocity",
@@ -174,7 +175,13 @@ void TolissPAP3MCPProfile::updateDisplayData(PAP3MCPDisplayData &data) {
     data.heading = static_cast<int>(heading) % 360;
     data.headingVisible = heading >= 0 && !dataref->getCached<bool>("AirbusFBW/HDGdashed");
 
-    float altitude = dataref->getCached<float>("toliss_airbus/pfdoutputs/general/ap_altitude_reference");
+    float altitude = -1.0f;
+    if (dataref->exists("toliss_airbus/pfdoutputs/general/ap_altitude_reference")) {
+        altitude = dataref->getCached<float>("toliss_airbus/pfdoutputs/general/ap_altitude_reference");
+    }
+    if (altitude <= 0) {
+        altitude = dataref->getCached<float>("sim/cockpit/autopilot/altitude");
+    }
     data.altitude = static_cast<int>(altitude);
     data.altitudeVisible = altitude >= 0;
 

@@ -42,7 +42,9 @@
 		B5800000000000000000B0F3 /* b58-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B5800000000000000000C0FD /* b58-pap3-mcp-profile.cpp */; };
 		B5800000000000000000B0F4 /* b58-pap3-mcp-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B5800000000000000000C0FD /* b58-pap3-mcp-profile.cpp */; };
 		BAE14600000000000000B001 /* bae146-fmc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = BAE14600000000000000C0DE /* bae146-fmc-profile.cpp */; };
+		A3000000000000000000B001 /* assp-a300-fmc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A3000000000000000000C0DE /* assp-a300-fmc-profile.cpp */; };
 		BAE14600000000000000B002 /* bae146-fmc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = BAE14600000000000000C0DE /* bae146-fmc-profile.cpp */; };
+		A3000000000000000000B002 /* assp-a300-fmc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A3000000000000000000C0DE /* assp-a300-fmc-profile.cpp */; };
 		CA8215366A511F3E4231C25A /* sparky744-fmc-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = BE235D138BEFE0AA64B3E71E /* sparky744-fmc-profile.cpp */; };
 		D367AF53D692BF6AED261171 /* sparky744-tcas-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DC211E08776D68F8FD61EC52 /* sparky744-tcas-profile.cpp */; };
 		DFE44309A6CBA55292A1F2E2 /* sparky744-fcu-efis-profile.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 47B7241413C5ED0B0A9A0EE9 /* sparky744-fcu-efis-profile.cpp */; };
@@ -406,7 +408,9 @@
 		B5800000000000000000C0FD /* b58-pap3-mcp-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "b58-pap3-mcp-profile.cpp"; sourceTree = "<group>"; };
 		B5800000000000000000C0FE /* b58-fcu-efis-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "b58-fcu-efis-profile.cpp"; sourceTree = "<group>"; };
 		BAE14600000000000000A0DE /* bae146-fmc-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "bae146-fmc-profile.h"; sourceTree = "<group>"; };
+		A3000000000000000000A0DE /* assp-a300-fmc-profile.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "assp-a300-fmc-profile.h"; sourceTree = "<group>"; };
 		BAE14600000000000000C0DE /* bae146-fmc-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "bae146-fmc-profile.cpp"; sourceTree = "<group>"; };
+		A3000000000000000000C0DE /* assp-a300-fmc-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "assp-a300-fmc-profile.cpp"; sourceTree = "<group>"; };
 		BE235D138BEFE0AA64B3E71E /* sparky744-fmc-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "sparky744-fmc-profile.cpp"; sourceTree = "<group>"; };
 		D607B19909A556E400699BC3 /* winctrl.xpl */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; path = winctrl.xpl; sourceTree = BUILT_PRODUCTS_DIR; };
 		DC211E08776D68F8FD61EC52 /* sparky744-tcas-profile.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "sparky744-tcas-profile.cpp"; sourceTree = "<group>"; };
@@ -1001,8 +1005,10 @@
 				A2200000000000000000A0FC /* a220-fmc-profile.h */,
 				A2200000000000000000C0FC /* a220-fmc-profile.cpp */,
 				BAE14600000000000000A0DE /* bae146-fmc-profile.h */,
+				A3000000000000000000A0DE /* assp-a300-fmc-profile.h */,
 				AF9A28EC2FB71A19004849B1 /* pa28-fmc-profile.cpp */,
 				BAE14600000000000000C0DE /* bae146-fmc-profile.cpp */,
+				A3000000000000000000C0DE /* assp-a300-fmc-profile.cpp */,
 				F671B5DC2EA96BBE00141EF2 /* rotatemd11-fmc-profile.h */,
 				F671B5DD2EA96BBE00141EF2 /* rotatemd11-fmc-profile.cpp */,
 				F60ABAD72FBDF04F001C91EF /* xcrafts-ejets-fmc-profile.h */,
@@ -1651,6 +1657,7 @@
 				AF9A28ED2FB71A19004849B1 /* pa28-fmc-profile.cpp in Sources */,
 				A2200000000000000000B0F3 /* a220-fmc-profile.cpp in Sources */,
 				BAE14600000000000000B001 /* bae146-fmc-profile.cpp in Sources */,
+				A3000000000000000000B001 /* assp-a300-fmc-profile.cpp in Sources */,
 				F6AAEE222F261A790020CF32 /* zibo-ursa-minor-throttle-profile.cpp in Sources */,
 				F6AAEE232F261A790020CF32 /* ff777-ursa-minor-throttle-profile.cpp in Sources */,
 				5DBA92322E6F4D71007328BC /* ff767-fmc-profile.cpp in Sources */,
@@ -1762,6 +1769,7 @@
 				AF9A28EE2FB71A19004849B1 /* pa28-fmc-profile.cpp in Sources */,
 				A2200000000000000000B0F4 /* a220-fmc-profile.cpp in Sources */,
 				BAE14600000000000000B002 /* bae146-fmc-profile.cpp in Sources */,
+				A3000000000000000000B002 /* assp-a300-fmc-profile.cpp in Sources */,
 				F6A149342E4F03A400FB8395 /* laminar-a333-fmc-profile.cpp in Sources */,
 				F6A149412E4F04AE00FB8395 /* zibo-fmc-profile.cpp in Sources */,
 				F6B149532E4F04AE00FB8395 /* fps748-fmc-profile.cpp in Sources */,

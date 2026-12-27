@@ -57,6 +57,7 @@ stratosphere77w|Stratosphere Studios 777-300ER
 kingair350|Airfoillabs King Air 350
 a220|Deanarica A220-300
 bae146|JustFlight 146
+assp-a300|ASSP A300 Classic
 pa28|JustFlight PA-28
 q4xp|FlyJSim Q4XP
 dwsim-atr72|DeltaWing ATR 72-600

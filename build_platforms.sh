@@ -264,15 +264,22 @@ if [ "$UPLOAD_TO_DRIVE" = "y" ] && command -v gdrive > /dev/null 2>&1; then
     echo "Uploading to Google Drive..."
     FOLDER="$GDRIVE_FOLDER"
 
-    # Delete old file with same name if it exists
-    OLD_FILE_ID=$(gdrive files list --parent $FOLDER | grep "$PROJECT_NAME-$VERSION.zip" | awk '{print $1}')
-    if [ ! -z "$OLD_FILE_ID" ]; then
-        echo "Removing old version..."
-        gdrive files delete $OLD_FILE_ID
-    fi
-
     FILE_ID=$(gdrive files upload --parent $FOLDER --print-only-id "build/$PROJECT_NAME-$VERSION.zip")
     if [ ! -z "$FILE_ID" ]; then
+        # Only after a successful upload: remove every other build for this X-Plane version (same
+        # version re-uploads and older versions alike), so the folder only ever holds the latest.
+        gdrive files list --parent $FOLDER --max 1000 --skip-header --full-name --field-separator "|" |
+        while IFS="|" read -r OLD_ID OLD_NAME _; do
+            [ "$OLD_ID" = "$FILE_ID" ] && continue
+            case "$OLD_NAME" in
+                "$PROJECT_NAME"-*-"$XPLANE_VERSION".zip)
+                    if gdrive files delete "$OLD_ID"; then
+                        echo "\033[1;31mDeleted old version from Google Drive: $OLD_NAME\033[0m"
+                    fi
+                    ;;
+            esac
+        done
+
         echo "\033[1;36mFile was uploaded to Google Drive:\033[0m"
         echo "\033[1;36mhttps://drive.google.com/file/d/$FILE_ID/view\033[0m"
         echo "\n\033[1;36mFolder link:\033[0m"

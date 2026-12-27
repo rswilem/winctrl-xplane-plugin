@@ -6,6 +6,7 @@
 #include "plugins-menu.h"
 #include "profiles/a220-fmc-profile.h"
 #include "profiles/aerobask-phenom-fmc-profile.h"
+#include "profiles/akd-glf650-fmc-profile.h"
 #include "profiles/assp-a300-fmc-profile.h"
 #include "profiles/bae146-fmc-profile.h"
 #include "profiles/c525-fmc-profile.h"
@@ -215,6 +216,10 @@ void ProductFMC::setProfileForCurrentAircraft() {
     } else if (ASSPA300FMCProfile::IsEligible()) {
         clearDisplay();
         profile = new ASSPA300FMCProfile(this);
+        profileReady = true;
+    } else if (AKDGLF650FMCProfile::IsEligible()) {
+        clearDisplay();
+        profile = new AKDGLF650FMCProfile(this);
         profileReady = true;
     } else {
         profile = nullptr;

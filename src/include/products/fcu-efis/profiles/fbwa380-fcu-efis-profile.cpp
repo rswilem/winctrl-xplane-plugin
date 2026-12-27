@@ -408,12 +408,12 @@ const std::unordered_map<uint16_t, FCUEfisButtonDef> &FBWA380FCUEfisProfile::but
 		{81, {"R_MODE PLAN", "fbw/A32NX_FCU_EFIS_R_EFIS_MODE,fbw/cockpit/KNOB_EFIS_FO_ROSE_down,fbw/cockpit/KNOB_EFIS_FO_ROSE_up", FCUEfisDatarefType::SET_VALUE_USING_COMMANDS, 5.0}},
 		
 		// ND Range selector
-		{82, {"L_RANGE 10",  "fbw/A380X_EFIS_R_ND_RANGE,fbw/cockpit/KNOB_EFIS_FO_RANGE_dn,fbw/cockpit/KNOB_EFIS_FO_RANGE_up", FCUEfisDatarefType::SET_VALUE_USING_COMMANDS, 1.0}},
-		{83, {"L_RANGE 20",  "fbw/A380X_EFIS_R_ND_RANGE,fbw/cockpit/KNOB_EFIS_FO_RANGE_dn,fbw/cockpit/KNOB_EFIS_FO_RANGE_up", FCUEfisDatarefType::SET_VALUE_USING_COMMANDS, 2.0}},
-		{84, {"L_RANGE 40",  "fbw/A380X_EFIS_R_ND_RANGE,fbw/cockpit/KNOB_EFIS_FO_RANGE_dn,fbw/cockpit/KNOB_EFIS_FO_RANGE_up", FCUEfisDatarefType::SET_VALUE_USING_COMMANDS, 3.0}},
-		{85, {"L_RANGE 80",  "fbw/A380X_EFIS_R_ND_RANGE,fbw/cockpit/KNOB_EFIS_FO_RANGE_dn,fbw/cockpit/KNOB_EFIS_FO_RANGE_up", FCUEfisDatarefType::SET_VALUE_USING_COMMANDS, 4.0}},
-		{86, {"L_RANGE 160", "fbw/A380X_EFIS_R_ND_RANGE,fbw/cockpit/KNOB_EFIS_FO_RANGE_dn,fbw/cockpit/KNOB_EFIS_FO_RANGE_up", FCUEfisDatarefType::SET_VALUE_USING_COMMANDS, 5.0}},
-		{87, {"L_RANGE 320", "fbw/A380X_EFIS_R_ND_RANGE,fbw/cockpit/KNOB_EFIS_FO_RANGE_dn,fbw/cockpit/KNOB_EFIS_FO_RANGE_up", FCUEfisDatarefType::SET_VALUE_USING_COMMANDS, 6.0}},
+		{82, {"L_RANGE 10",  "fbw/A380X_EFIS_R_ND_RANGE,fbw/cockpit/KNOB_EFIS_FO_RANGE_down,fbw/cockpit/KNOB_EFIS_FO_RANGE_up", FCUEfisDatarefType::SET_VALUE_USING_COMMANDS, 1.0}},
+		{83, {"L_RANGE 20",  "fbw/A380X_EFIS_R_ND_RANGE,fbw/cockpit/KNOB_EFIS_FO_RANGE_down,fbw/cockpit/KNOB_EFIS_FO_RANGE_up", FCUEfisDatarefType::SET_VALUE_USING_COMMANDS, 2.0}},
+		{84, {"L_RANGE 40",  "fbw/A380X_EFIS_R_ND_RANGE,fbw/cockpit/KNOB_EFIS_FO_RANGE_down,fbw/cockpit/KNOB_EFIS_FO_RANGE_up", FCUEfisDatarefType::SET_VALUE_USING_COMMANDS, 3.0}},
+		{85, {"L_RANGE 80",  "fbw/A380X_EFIS_R_ND_RANGE,fbw/cockpit/KNOB_EFIS_FO_RANGE_down,fbw/cockpit/KNOB_EFIS_FO_RANGE_up", FCUEfisDatarefType::SET_VALUE_USING_COMMANDS, 4.0}},
+		{86, {"L_RANGE 160", "fbw/A380X_EFIS_R_ND_RANGE,fbw/cockpit/KNOB_EFIS_FO_RANGE_down,fbw/cockpit/KNOB_EFIS_FO_RANGE_up", FCUEfisDatarefType::SET_VALUE_USING_COMMANDS, 5.0}},
+		{87, {"L_RANGE 320", "fbw/A380X_EFIS_R_ND_RANGE,fbw/cockpit/KNOB_EFIS_FO_RANGE_down,fbw/cockpit/KNOB_EFIS_FO_RANGE_up", FCUEfisDatarefType::SET_VALUE_USING_COMMANDS, 6.0}},
 		
 		// VOR/ADF selectors
 		{88, {"R_1 VOR", "custom_vor_switch:R_1", FCUEfisDatarefType::SET_VALUE_USING_COMMANDS, 1.0}},

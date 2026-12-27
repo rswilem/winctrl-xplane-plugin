@@ -39,6 +39,7 @@ xcrafts-erj|X-Crafts ERJ
 ff767|FlightFactor 767
 ff777|FlightFactor 777
 ff350|FlightFactor A350 V1
+fbwa380|FlyByWire A380
 ffa320|FlightFactor A320 ultimate (XP11)
 rotatemd11|Rotate MD-11
 ixeg733|IXEG 737

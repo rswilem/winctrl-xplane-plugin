@@ -43,6 +43,7 @@ The matrix below shows device and aircraft compatibility. Aircraft are listed ve
 | **FlightFactor 767** | &check; | &check; | &check; | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; |
 | **FlightFactor 777** | &check; | &check; | &check; | &check; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; | &check; | &check; |
 | **FlightFactor A350 V1** | &check; | &nbsp; | &nbsp; | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; |
+| **FlyByWire A380** | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; |
 | **FlightFactor A320 ultimate (XP11)** | &check; | &nbsp; | &nbsp; | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; |
 | **Rotate MD-11** | &check; | &check; | &check; | &check; | &nbsp; | &check; | &check; | &check; | &nbsp; | &check; | &check; | &check; |
 | **IXEG 737** | &check; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &check; | &nbsp; | &check; |

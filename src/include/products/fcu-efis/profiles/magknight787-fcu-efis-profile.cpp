@@ -16,6 +16,8 @@ static constexpr const char *kAircraftBaroStd[2] = {"aero787/cockpit/left/baroSt
 static constexpr const char *kAircraftBaroHpa[2] = {"aero787/cockpit/left/baroHpa", "aero787/cockpit/right/baroHpa"};
 static constexpr const char *kBaro[2] = {"sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot", "sim/cockpit2/gauges/actuators/barometer_setting_in_hg_copilot"};
 static constexpr const char *kBaroStd[2] = {"sim/cockpit2/gauges/actuators/barometer_setting_is_std_pilot", "sim/cockpit2/gauges/actuators/barometer_setting_is_std_copilot"};
+static constexpr const char *kFlightDirector[2] = {"aero787/cockpit/mcp/leftFlightDirector", "aero787/cockpit/mcp/rightFlightDirector"};
+static constexpr const char *kAircraftBaroSetting[2] = {"aero787/cockpit/left/baroSetting", "aero787/cockpit/right/baroSetting"};
 static constexpr const char *kAltStep = "sim/aircraft/autopilot/alt_step_ft";
 static constexpr float kPoweredWatts = 2000.0f;
 
@@ -90,8 +92,6 @@ Magknight787FCUEfisProfile::Magknight787FCUEfisProfile(ProductFCUEfis *product) 
         {"sim/cockpit2/autopilot/nav_status", FCUEfisLed::LOC_GREEN},
         {"sim/cockpit2/autopilot/approach_status", FCUEfisLed::APPR_GREEN},
         {"sim/cockpit2/autopilot/fms_vnav", FCUEfisLed::EXPED_GREEN},
-        {"sim/cockpit2/autopilot/flight_director_command_bars_pilot", FCUEfisLed::EFISL_FD_GREEN},
-        {"sim/cockpit2/autopilot/flight_director_command_bars_copilot", FCUEfisLed::EFISR_FD_GREEN},
         {"sim/cockpit2/EFIS/EFIS_weather_on", FCUEfisLed::EFISL_LS_GREEN},
         {"sim/cockpit2/EFIS/EFIS_data_on", FCUEfisLed::EFISL_CSTR_GREEN},
         {"sim/cockpit2/EFIS/EFIS_fix_on", FCUEfisLed::EFISL_WPT_GREEN},
@@ -115,6 +115,22 @@ Magknight787FCUEfisProfile::Magknight787FCUEfisProfile(ProductFCUEfis *product) 
     }
 
     product->setLedBrightness(FCUEfisLed::AP2_GREEN, 0);
+
+    for (int side = 0; side < 2; ++side) {
+        FCUEfisLed led = side ? FCUEfisLed::EFISR_FD_GREEN : FCUEfisLed::EFISL_FD_GREEN;
+        if (datarefTypes(kFlightDirector[side]) & xplmType_Int) {
+            dm->monitorExistingDataref<int>(kFlightDirector[side], [product, led](int on) {
+                product->setLedBrightness(led, on ? 255 : 0);
+            },
+                this);
+        } else {
+            dm->monitorExistingDataref<float>(kFlightDirector[side], [product, led](float on) {
+                product->setLedBrightness(led, on > 0.5f ? 255 : 0);
+            },
+                this);
+        }
+        dm->executeChangedCallbacksForDataref(kFlightDirector[side]);
+    }
 
     dm->executeChangedCallbacksForDataref(kTotalWatts);
     for (const auto &entry : leds) {
@@ -164,7 +180,7 @@ const std::unordered_map<uint16_t, FCUEfisButtonDef> &Magknight787FCUEfisProfile
         {25, {"ALT STEP", kAltStep, FCUEfisDatarefType::SET_VALUE, 100.0}},
         {26, {"ALT STEP", kAltStep, FCUEfisDatarefType::SET_VALUE, 1000.0}},
 
-        {32, {"L_FD", "sim/autopilot/fdir_command_bars_toggle"}},
+        {32, {"L_FD", "custom", FCUEfisDatarefType::TOGGLE_VALUE, 0.0}},
         {33, {"L_WXR", "sim/instruments/EFIS_wxr"}},
         {34, {"L_DATA", "sim/cockpit2/EFIS/EFIS_data_on", FCUEfisDatarefType::TOGGLE_VALUE}},
         {35, {"L_WPT", "sim/instruments/EFIS_fix"}},
@@ -198,7 +214,7 @@ const std::unordered_map<uint16_t, FCUEfisButtonDef> &Magknight787FCUEfisProfile
         {60, {"L_2 OFF", "sim/cockpit2/EFIS/EFIS_2_selection_pilot", FCUEfisDatarefType::SET_VALUE, 1.0}},
         {61, {"L_2 VOR", "sim/cockpit2/EFIS/EFIS_2_selection_pilot", FCUEfisDatarefType::SET_VALUE, 2.0}},
 
-        {64, {"R_FD", "sim/autopilot/fdir2_command_bars_toggle"}},
+        {64, {"R_FD", "custom", FCUEfisDatarefType::TOGGLE_VALUE, 1.0}},
         {65, {"R_WXR", "sim/instruments/EFIS_copilot_wxr"}},
         {66, {"R_DATA", "sim/cockpit2/EFIS/EFIS_data_on_copilot", FCUEfisDatarefType::TOGGLE_VALUE}},
         {67, {"R_WPT", "sim/instruments/EFIS_copilot_fix"}},
@@ -320,6 +336,19 @@ void Magknight787FCUEfisProfile::setBaroUnit(int side, bool hpa) {
 
 void Magknight787FCUEfisProfile::adjustBaro(int side, bool increase) {
     auto dm = Dataref::getInstance();
+
+    if (dm->exists(kAircraftBaroSetting[side])) {
+        float setting = dm->get<float>(kAircraftBaroSetting[side]);
+        if (baroUnitIsHpa(side)) {
+            setting = std::round(setting) + (increase ? 1.0f : -1.0f);
+        } else {
+            setting = (std::round(setting * 100.0f) + (increase ? 1.0f : -1.0f)) / 100.0f;
+        }
+
+        dm->set<float>(kAircraftBaroSetting[side], setting);
+        return;
+    }
+
     float baro = dm->get<float>(kBaro[side]);
 
     if (baroUnitIsHpa(side)) {
@@ -472,6 +501,9 @@ void Magknight787FCUEfisProfile::buttonPressed(const FCUEfisButtonDef *button, X
         toggleStd(side);
     } else if (button->name.ends_with("_BARO UNIT")) {
         setBaroUnit(side, button->value > 0.5);
+    } else if (button->name.ends_with("_FD")) {
+        int types = datarefTypes(kFlightDirector[side]);
+        writeAircraftSlot(kFlightDirector[side], types, 0, readAircraftSlot(kFlightDirector[side], types, 0, false) ? 0 : 1);
     } else if (button->name.ends_with("_STA")) {
         toggleStations(side == 1);
     } else if (button->name.ends_with("_RANGE")) {

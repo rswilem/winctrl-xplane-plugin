@@ -107,6 +107,16 @@ TolissFCUEfisProfile::TolissFCUEfisProfile(ProductFCUEfis *product) : FCUEfisAir
         bool isExpedMode = panelLights[49] > std::numeric_limits<float>::epsilon();  // EXPED Light (A319, A320, A321)
         bool isAltMode339 = panelLights[51] > std::numeric_limits<float>::epsilon(); // ALT Light (A330, A340, A350, A380)
         product->setLedBrightness(FCUEfisLed::EXPED_GREEN, isExpedMode || isAltMode339);
+
+        if (!Dataref::getInstance()->exists("AirbusFBW/AP1Engage")) {
+            bool isAP1Lit = panelLights[44] > std::numeric_limits<float>::epsilon();
+            product->setLedBrightness(FCUEfisLed::AP1_GREEN, isAP1Lit || isAnnunTest() ? 1 : 0);
+        }
+
+        if (!Dataref::getInstance()->exists("AirbusFBW/AP2Engage")) {
+            bool isAP2Lit = panelLights[45] > std::numeric_limits<float>::epsilon();
+            product->setLedBrightness(FCUEfisLed::AP2_GREEN, isAP2Lit || isAnnunTest() ? 1 : 0);
+        }
     },
         this);
 

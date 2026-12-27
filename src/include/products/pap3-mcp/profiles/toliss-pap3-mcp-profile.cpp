@@ -3,9 +3,11 @@
 #include "appstate.h"
 #include "dataref.h"
 #include "product-pap3-mcp.h"
+#include "xplane-version.hpp"
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
 #include <XPLMUtilities.h>
 
 TolissPAP3MCPProfile::TolissPAP3MCPProfile(ProductPAP3MCP *product) : PAP3MCPAircraftProfile(product) {
@@ -33,6 +35,7 @@ TolissPAP3MCPProfile::TolissPAP3MCPProfile(ProductPAP3MCP *product) : PAP3MCPAir
         Dataref::getInstance()->executeChangedCallbacksForDataref("AirbusFBW/SupplLightLevelRehostats");
         Dataref::getInstance()->executeChangedCallbacksForDataref("AirbusFBW/AP1Engage");
         Dataref::getInstance()->executeChangedCallbacksForDataref("AirbusFBW/AP2Engage");
+        Dataref::getInstance()->executeChangedCallbacksForDataref(ifXPlane11("AirbusFBW/OHPLightsATA31", "AirbusFBW/OHPLightsATA31_Raw"));
         Dataref::getInstance()->executeChangedCallbacksForDataref("AirbusFBW/ATHRmode");
         Dataref::getInstance()->executeChangedCallbacksForDataref("AirbusFBW/LOCilluminated");
         Dataref::getInstance()->executeChangedCallbacksForDataref("AirbusFBW/APPRilluminated");
@@ -53,6 +56,21 @@ TolissPAP3MCPProfile::TolissPAP3MCPProfile(ProductPAP3MCP *product) : PAP3MCPAir
 
     Dataref::getInstance()->monitorExistingDataref<bool>("AirbusFBW/AP2Engage", [this](bool engaged) {
         setLed(PAP3MCPLed::CMD_B, engaged);
+    },
+        this);
+
+    Dataref::getInstance()->monitorExistingDataref<std::vector<float>>(ifXPlane11("AirbusFBW/OHPLightsATA31", "AirbusFBW/OHPLightsATA31_Raw"), [this](const std::vector<float> &panelLights) {
+        if (panelLights.size() < 46) {
+            return;
+        }
+
+        if (!Dataref::getInstance()->exists("AirbusFBW/AP1Engage")) {
+            setLed(PAP3MCPLed::CMD_A, panelLights[44] > std::numeric_limits<float>::epsilon());
+        }
+
+        if (!Dataref::getInstance()->exists("AirbusFBW/AP2Engage")) {
+            setLed(PAP3MCPLed::CMD_B, panelLights[45] > std::numeric_limits<float>::epsilon());
+        }
     },
         this);
 
@@ -237,7 +255,7 @@ void TolissPAP3MCPProfile::handleSwitchChanged(uint8_t byteOffset, uint8_t bitMa
 
     if (byteOffset == 0x04 && bitMask == 0x80 && state) {
         auto dataref = Dataref::getInstance();
-        if (dataref->get<bool>("AirbusFBW/AP1Engage") || dataref->get<bool>("AirbusFBW/AP2Engage")) {
+        if (isAutopilotEngaged()) {
             dataref->executeCommand("toliss_airbus/ap_disc_left_stick");
         }
         return;
@@ -269,6 +287,16 @@ void TolissPAP3MCPProfile::setAutothrust(bool armed) {
 
 void TolissPAP3MCPProfile::setLed(PAP3MCPLed led, bool on) {
     product->setLedBrightness(led, on || isAnnunTest() ? 1 : 0);
+}
+
+bool TolissPAP3MCPProfile::isAutopilotEngaged() {
+    auto dataref = Dataref::getInstance();
+    if (dataref->exists("AirbusFBW/AP1Engage") && dataref->exists("AirbusFBW/AP2Engage")) {
+        return dataref->get<bool>("AirbusFBW/AP1Engage") || dataref->get<bool>("AirbusFBW/AP2Engage");
+    }
+
+    auto panelLights = dataref->get<std::vector<float>>(ifXPlane11("AirbusFBW/OHPLightsATA31", "AirbusFBW/OHPLightsATA31_Raw"));
+    return panelLights.size() >= 46 && (panelLights[44] > std::numeric_limits<float>::epsilon() || panelLights[45] > std::numeric_limits<float>::epsilon());
 }
 
 bool TolissPAP3MCPProfile::isAnnunTest() {

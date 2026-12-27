@@ -9,6 +9,7 @@
 class TolissPAP3MCPProfile : public PAP3MCPAircraftProfile {
     private:
         bool isAnnunTest();
+        bool isAutopilotEngaged();
         void setLed(PAP3MCPLed led, bool on);
         void syncFlightDirector(const char *dataref, bool hwState, const char *toggleCmd);
         void setAutothrust(bool armed);

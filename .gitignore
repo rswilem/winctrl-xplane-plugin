@@ -1,6 +1,10 @@
 _doc_annexe/
 ffb777*.*
 
+_my_diffs/
+
+workflow.md
+
 SDK/
 lib/mac_x64/
 lib/lin_x64/

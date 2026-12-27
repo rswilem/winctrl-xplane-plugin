@@ -12,6 +12,7 @@
 #include "profiles/cis-seneca-fcu-efis-profile.h"
 #include "profiles/cl650-fcu-efis-profile.h"
 #include "profiles/dwsim-atr72-fcu-efis-profile.h"
+#include "profiles/fbwa380-fcu-efis-profile.h"
 #include "profiles/ff350-fcu-efis-profile.h"
 #include "profiles/ffa320-fcu-efis-profile.h"
 #include "profiles/ff767-fcu-efis-profile.h"
@@ -155,6 +156,9 @@ void ProductFCUEfis::setProfileForCurrentAircraft() {
         profileReady = true;
     } else if (AerobaskFalcon8XFCUEfisProfile::IsEligible()) {
         profile = new AerobaskFalcon8XFCUEfisProfile(this);
+        profileReady = true;
+    } else if (FBWA380FCUEfisProfile::IsEligible()) {
+        profile = new FBWA380FCUEfisProfile(this);
         profileReady = true;
     } else {
         profile = nullptr;

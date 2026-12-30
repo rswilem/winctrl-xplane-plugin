@@ -198,7 +198,7 @@ void TolissPAP3MCPProfile::updateDisplayData(PAP3MCPDisplayData &data) {
         altitude = dataref->getCached<float>("toliss_airbus/pfdoutputs/general/ap_altitude_reference");
     }
     if (altitude <= 0) {
-        altitude = dataref->getCached<float>("sim/cockpit/autopilot/altitude");
+        altitude = std::round(dataref->getCached<float>("sim/cockpit/autopilot/altitude") / 100.0f) * 100.0f;
     }
     data.altitude = static_cast<int>(altitude);
     data.altitudeVisible = altitude >= 0;

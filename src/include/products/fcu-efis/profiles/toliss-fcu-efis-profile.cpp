@@ -382,7 +382,7 @@ void TolissFCUEfisProfile::updateDisplayData(FCUDisplayData &data) {
         altitude = datarefManager->getCached<float>("toliss_airbus/pfdoutputs/general/ap_altitude_reference");
     }
     if (altitude <= 0) {
-        altitude = datarefManager->getCached<float>("sim/cockpit/autopilot/altitude");
+        altitude = std::round(datarefManager->getCached<float>("sim/cockpit/autopilot/altitude") / 100.0f) * 100.0f;
     }
     if (altitude >= 0) {
         int altInt = static_cast<int>(altitude);
